@@ -1,0 +1,12 @@
+# Stage 1A - classifier
+pandas
+scikit-learn
+joblib
+torch          # install the CUDA build for your GPU, see README
+transformers
+
+# Stage 1B - simplifier
+pydantic>=2
+requests       # talks to Ollama
+anthropic      # only needed for --backend claude
+openai         # only needed for --backend openai
