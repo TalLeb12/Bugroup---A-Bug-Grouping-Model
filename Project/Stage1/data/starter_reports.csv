@@ -1,0 +1,151 @@
+text,label
+"I saved, opened the map and it crashed to desktop. Third time already",valid_bug
+In level 3 the sound disappears completely after the boss cutscene,valid_bug
+"No sound at all in level 3, music and effects both gone",valid_bug
+When I attack in level 3 the game freezes for about a second every time,valid_bug
+The music cuts out in the main menu after about 10 seconds,valid_bug
+Game crashes when I alt-tab during the loading screen on Windows 11,valid_bug
+"My save file from yesterday is gone, the load menu shows an empty slot 2",valid_bug
+"Clicking 'Continue' on the title screen does nothing, I have to restart the game",valid_bug
+Character falls through the floor near the bridge in the swamp area,valid_bug
+"Inventory shows 0 gold after I sell items to the blacksmith, but before selling I had 450",valid_bug
+"The quest 'Lost Ring' cannot be completed, the NPC doesn't give the dialogue option",valid_bug
+FPS drops from 120 to 20 whenever it starts raining in the open world,valid_bug
+Controller vibration never stops after I die in multiplayer,valid_bug
+Subtitles are stuck on screen after skipping the intro cinematic,valid_bug
+Got disconnected from every ranked match today with error code 0x80045,valid_bug
+"Pressing ESC while the map is open freezes the whole game, have to kill it in task manager",valid_bug
+The shop UI overlaps with the minimap on 1440p resolution,valid_bug
+Achievement 'Speed Runner' didn't unlock even though I finished in 18 minutes,valid_bug
+Sound crackles in the menu when I use bluetooth headphones,valid_bug
+"After the latest patch the game won't launch, black screen then closes",valid_bug
+My horse gets stuck inside the stable wall every time I fast travel to the village,valid_bug
+"Co-op partner sees me standing still while I'm actually moving, happens after 20 min of play",valid_bug
+"The 'Load Game' button loads the wrong save, it always loads autosave instead of my manual save",valid_bug
+Texture flickering on the castle walls in chapter 2 when the camera turns fast,valid_bug
+Keybind for jump resets to space bar every time I restart the game,valid_bug
+Boss in the fire temple becomes invincible if you use the ice spell during phase 2,valid_bug
+The crafting menu crashes the game when I try to craft more than 99 arrows,valid_bug
+In the settings menu the volume slider for voices doesn't change anything,valid_bug
+Enemies spawn inside walls in the underground level and can't be killed,valid_bug
+When I open chat in multiplayer the mouse cursor disappears and I can't click,valid_bug
+Steam overlay causes the game to freeze for 5 seconds every time I press shift+tab,valid_bug
+The tutorial prompt 'press E to interact' stays on screen forever after the first door,valid_bug
+Cloud save overwrote my 40-hour save with an old one from the other PC,valid_bug
+"Game freezes on the loading screen for level 5, waited 10 minutes",valid_bug
+The lip sync is off by about one second in all the dialogue scenes,valid_bug
+Double clicking an item in the inventory duplicates it,valid_bug
+The minimap shows the wrong location for the objective in the desert quest,valid_bug
+Audio desyncs from video in every cutscene after playing for an hour,valid_bug
+Fishing minigame doesn't register button presses on the PS5 controller,valid_bug
+"Ladder in the lighthouse can't be climbed, character just walks into it",valid_bug
+Game crashes to desktop when I change resolution to 4K in the graphics settings,valid_bug
+"Gunshots have no sound in the second mission, other sounds are fine",valid_bug
+Pause menu opens behind the HUD so I can't see the options,valid_bug
+Leaderboard shows my score as negative after a 200k point run,valid_bug
+The door in the hospital level won't open even with the key card,valid_bug
+"Saving during a boss fight corrupts the save, loading it gives 'file damaged'",valid_bug
+Every time I respawn my armor is unequipped,valid_bug
+Menu music keeps playing on top of the gameplay music in level 1,valid_bug
+"Can't select my character in the lobby, the button is greyed out since today's update",valid_bug
+Mouse sensitivity changes randomly after loading a save,valid_bug
+BEST GAME EVER 10/10 would play again,spam
+Buy cheap gold at www.goldz4u.biz fast delivery!!!,spam
+this game sucks and the devs are lazy,spam
+Can you add a dog companion? would be cool,spam
+first,spam
+lol,spam
+Who wants to play together tonight? add me,spam
+asdfghjkl qwerty,spam
+When is the next DLC coming out?,spam
+Free skins giveaway click my profile link,spam
+"I love the art style, reminds me of my childhood",spam
+"Refund please, I don't like this genre",spam
+The story is boring and the characters are bad,spam
+Please add more maps to multiplayer,spam
+Check out my YouTube channel for gameplay videos,spam
+Is this game worth it on sale?,spam
+Graphics are mid tbh,spam
+Devs please add Hebrew language support,spam
+My cat walked on my keyboard lol,spam
+Unpopular opinion: the first game was better,spam
+Can someone carry me through the raid? will pay,spam
+Too expensive for what it is,spam
+This review is just here for the badge,spam
+Thanks devs for the amazing update!,spam
+Selling my account level 80 DM me,spam
+Is there a discord server for this game?,spam
+The soundtrack is a masterpiece,spam
+I wish there were more female characters,spam
+"Earn $500 a day from home, link in bio",spam
+Game of the year for sure,spam
+Add a photo mode please,spam
+Hello?,spam
+"Played 300 hours, still not bored",spam
+This company only cares about money,spam
+Can we get a sequel please,spam
+Any tips for the final boss?,spam
+Make the swords bigger,spam
+My friend told me to write this,spam
+"Why is everyone complaining, the game is fine",spam
+Petition to bring back the old logo,spam
+aaaaaaaaaaaaaaaaaaaa,spam
+How do I change my username?,spam
+Bring back the winter event,spam
+"Playing on a potato PC and it runs fine, good job",spam
+Not my type of game but my son loves it,spam
+Uninstalled. Bye.,spam
+"The new character is overpowered, nerf him",spam
+"Join our clan, we are recruiting active players",spam
+Whoever designed the logo deserves a raise,spam
+Should I buy this or the other one?,spam
+The game has problems,missing_info
+It's broken,missing_info
+Doesn't work,missing_info
+Game crashed,missing_info
+Something is wrong with the sound,missing_info
+Fix your game,missing_info
+Bug in level 3,missing_info
+"There's a glitch, please fix",missing_info
+It keeps happening again and again,missing_info
+Lag,missing_info
+The menu is weird,missing_info
+My save has an issue,missing_info
+Something happened and now I can't play,missing_info
+Graphics bug,missing_info
+It froze,missing_info
+The thing in the second area is bugged,missing_info
+Controls feel broken sometimes,missing_info
+Multiplayer is broken,missing_info
+Same bug as before,missing_info
+Still not fixed,missing_info
+I found a bug but I don't remember where,missing_info
+There's an error,missing_info
+The update broke something,missing_info
+It does the thing again,missing_info
+Weird stuff happens with the camera,missing_info
+The game is buggy,missing_info
+Crash,missing_info
+Audio problem,missing_info
+Something is off with the UI,missing_info
+My character is glitched,missing_info
+"Help, game not working",missing_info
+"There is a bug, I sent a screenshot on discord",missing_info
+Performance issues,missing_info
+The quest is bugged,missing_info
+Error when starting,missing_info
+Not loading,missing_info
+Things disappear sometimes,missing_info
+Something weird with saving,missing_info
+It just stops,missing_info
+Broken after patch,missing_info
+The boss is bugged,missing_info
+Lots of bugs in this version,missing_info
+Can't play,missing_info
+There is an issue with the map,missing_info
+Sound is bad,missing_info
+I lost my progress somehow,missing_info
+Black screen,missing_info
+The game feels glitchy,missing_info
+Something happens when I press a button,missing_info
+Inventory bug,missing_info
