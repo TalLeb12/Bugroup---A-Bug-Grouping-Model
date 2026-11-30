@@ -1,1 +1,58 @@
 
+# Stage 2: wording-based duplicate candidates
+
+This first version compares the structured wording of reports. It is a
+baseline, not a trained duplicate classifier: a high score means that the
+reports use similar words, not that they are proven to have the same root
+cause.
+
+## Input format
+
+The new report is one JSON object. The collection is a JSON array of report
+objects. Each can either be a structured report directly or a Stage 1 triage
+result with the structured report under `"structured"`. The fields used are
+`what_happened`, `steps`, and `location`.
+
+Example report:
+
+```json
+{
+  "what_happened": "The game crashes when opening the map",
+  "steps": ["Save the game", "Open the map"],
+  "location": "Map screen"
+}
+```
+
+## Run it
+
+From `Project/Stage2`:
+
+```powershell
+python duplicate_checker.py --new new_report.json --collection reports.json
+```
+
+There is also a balanced, synthetic example set:
+
+```powershell
+python duplicate_checker.py --new examples\new_report.json --collection examples\reports.json
+```
+
+In that set, collection indexes `0` and `1` are intended near-duplicates;
+indexes `2` and `3` are intended non-duplicates. These examples are for
+testing the command, not measuring real-world accuracy.
+
+The output lists collection indexes whose whole-report cosine similarity
+meets the threshold. A candidate must also have at least two non-common words
+in its `what_happened` field, and at least 60% of the distinct words in that
+field must overlap. This prevents identical steps and location from making a
+report with no useful problem description look like a duplicate. The word
+overlap score does not change when unrelated reports are added to the
+collection.
+
+Both cutoffs are starting points, not proven values. They should be checked
+using examples labeled as duplicates and non-duplicates. Use `--threshold`
+to change the whole-report cutoff.
+
+The checker uses TF-IDF word and two-word patterns. It is intentionally a
+simple first step for near-identical wording; later we can compare it against
+embedding models if paraphrases also need to count as duplicates.
