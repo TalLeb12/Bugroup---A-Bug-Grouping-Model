@@ -69,6 +69,16 @@ starting cosine-similarity threshold is `0.7`. Override these with `--model`
 and `--threshold`. The threshold is provisional and must be evaluated using
 reviewed pairs.
 
+Evaluate the embedding model on the reviewed pairs and compare several
+thresholds:
+
+```powershell
+python evaluate_embeddings.py --pairs examples\labeled_pairs.jsonl
+```
+
+Rows marked `pending` are excluded. The output includes each reviewed pair's
+similarity and precision/recall counts for each threshold.
+
 For labeled pair examples, see `examples/labeled_pairs.jsonl`. Each line is a
 JSON object containing two structured reports, a `label`, a `review_status`,
 and a `pair_type`. `duplicate` means the reports describe the same apparent
