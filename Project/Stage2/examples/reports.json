@@ -1,0 +1,22 @@
+[
+  {
+    "what_happened": "The game crashes when opening the map",
+    "steps": ["Save the game", "Open the map"],
+    "location": "Map screen"
+  },
+  {
+    "what_happened": "Opening the map crashes your game",
+    "steps": ["Save the game", "Open the map"],
+    "location": "Map screen"
+  },
+  {
+    "what_happened": "The map screen shows blank tiles after opening the game",
+    "steps": ["Open the game", "Open the map"],
+    "location": "Map screen"
+  },
+  {
+    "what_happened": "The game crashes when changing resolution to 4K",
+    "steps": ["Open graphics settings", "Change resolution to 4K"],
+    "location": "Graphics settings"
+  }
+]
