@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "ranking_id": "88888888-8888-5888-8888-888888888888",
+  "query_report_id": "99999999-9999-5999-8999-999999999999",
+  "status": "ranked",
+  "candidates": [
+    {
+      "rank": 1,
+      "bug_id": "44444444-4444-5444-8444-444444444444",
+      "similarity_score": 0.87,
+      "match_confidence": {
+        "score": null,
+        "kind": "unknown"
+      }
+    }
+  ]
+}

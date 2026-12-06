@@ -58,7 +58,7 @@ def _structured_report(report, context):
     return what_happened, steps, location
 
 
-def _report_text(report, context):
+def report_to_text(report, context):
     what_happened, steps, location = _structured_report(report, context)
     fields = []
     if what_happened:
@@ -82,7 +82,7 @@ class DuplicateChecker:
         self._symptom_indices = []
         self._symptom_texts = []
         for index, report in enumerate(reports):
-            text = _report_text(report, f"reports[{index}]")
+            text = report_to_text(report, f"reports[{index}]")
             if text:
                 self._collection_indices.append(index)
                 documents.append(text)
@@ -105,7 +105,7 @@ class DuplicateChecker:
         if self._vectorizer is None:
             return []
 
-        text = _report_text(report, "new report")
+        text = report_to_text(report, "new report")
         if not text:
             return []
 
