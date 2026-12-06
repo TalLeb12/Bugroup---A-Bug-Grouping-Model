@@ -76,20 +76,24 @@ thresholds:
 python evaluate_embeddings.py --pairs examples\labeled_pairs.jsonl
 ```
 
-Rows marked `pending` are excluded. The output includes each reviewed pair's
-similarity and precision/recall counts for each threshold.
+The output includes each curated pair's similarity and precision/recall counts
+for each threshold.
 
 For labeled pair examples, see `examples/labeled_pairs.jsonl`. Each line is a
 JSON object containing two structured reports, a `label`, a `review_status`,
-and a `pair_type`. `duplicate` means the reports describe the same apparent
-issue with similar wording and reproduction context; `not_duplicate` means
-they describe different issues, including hard negatives that share a
-location, trigger, or symptom.
+and a `pair_type`. The working definition is strict: a duplicate must have
+both a similar symptom and similar reproduction context (the steps and
+conditions that trigger it). Sharing only a symptom or only a context is a
+hard negative and is labeled `not_duplicate`.
 
-The dataset currently has 24 synthetic pairs: 12 reviewed and 12 pending
-review. Only use rows with `review_status` set to `reviewed` as evaluation
-labels; pending labels are suggestions. Synthetic examples help exercise the
-workflow but cannot establish real-world accuracy.
+The evaluator excludes rows marked `pending`. The 24 current pairs are
+synthetic, curated development examples: 12 paraphrased duplicates and 12
+hard negatives. Positive pairs paraphrase both the symptom and reproduction
+context rather than relying on identical wording. Negative pairs deliberately
+share either the symptom or context, but not both. All current rows are marked
+`reviewed` against this definition. These examples are useful for development
+and regression checks, but they are not real-world validation and cannot
+establish reliable performance on incoming reports.
 
 The TF-IDF output lists collection indexes whose whole-report cosine
 similarity meets the threshold. A candidate must also have at least two
@@ -101,6 +105,8 @@ Both thresholds are starting points, not proven values. They should be
 checked using examples labeled as duplicates and non-duplicates. Use
 `--threshold` to change the cutoff.
 
-The reviewed pairs in `examples/labeled_pairs.jsonl` can be used to compare
-the two approaches; keep pending rows out of evaluation until they are
-reviewed.
+Use `examples/labeled_pairs.jsonl` to evaluate embedding threshold changes
+against the agreed definition. Treat its scores as development-set results,
+not an unbiased estimate of production accuracy. Once real reports become
+available, add a separate representative, human-labeled set before making
+reliability claims.
