@@ -86,14 +86,14 @@ both a similar symptom and similar reproduction context (the steps and
 conditions that trigger it). Sharing only a symptom or only a context is a
 hard negative and is labeled `not_duplicate`.
 
-The 24 pairs are synthetic, curated development examples: 12 paraphrased
-duplicates and 12 hard negatives. Positive pairs paraphrase both the symptom
-and reproduction context rather than relying on identical wording. Negative
-pairs deliberately share either the symptom or context, but not both. All
-rows are marked `reviewed` against this definition so the evaluator can use
-the whole set. These examples are useful for development and regression
-checks, but they are not real-world validation and cannot establish reliable
-performance on incoming reports.
+The evaluator excludes rows marked `pending`. The 24 current pairs are
+synthetic, curated development examples: 12 paraphrased duplicates and 12
+hard negatives. Positive pairs paraphrase both the symptom and reproduction
+context rather than relying on identical wording. Negative pairs deliberately
+share either the symptom or context, but not both. All current rows are marked
+`reviewed` against this definition. These examples are useful for development
+and regression checks, but they are not real-world validation and cannot
+establish reliable performance on incoming reports.
 
 The TF-IDF output lists collection indexes whose whole-report cosine
 similarity meets the threshold. A candidate must also have at least two
