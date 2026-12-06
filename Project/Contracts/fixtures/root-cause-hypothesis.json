@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "hypothesis_id": "66666666-6666-5666-8666-666666666666",
+  "status": "proposed",
+  "statement": "The save-state map cache may be invalidated incorrectly when the map is opened.",
+  "confidence": {
+    "score": 0.62,
+    "kind": "uncalibrated_score"
+  },
+  "evidence": [
+    {
+      "kind": "canonical_bug",
+      "id": "44444444-4444-5444-8444-444444444444",
+      "note": "The failure is reported after saving and then opening the map."
+    }
+  ]
+}

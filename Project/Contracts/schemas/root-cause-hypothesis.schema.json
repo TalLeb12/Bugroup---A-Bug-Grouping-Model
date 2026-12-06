@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bugroup.example/schemas/root-cause-hypothesis/1.0.0",
+  "title": "Bugroup root-cause hypothesis",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "hypothesis_id", "status", "statement", "confidence", "evidence"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "hypothesis_id": { "$ref": "#/$defs/uuid" },
+    "status": { "enum": ["proposed", "supported", "rejected", "unknown"] },
+    "statement": { "type": ["string", "null"] },
+    "confidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["score", "kind"],
+      "properties": {
+        "score": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "kind": { "enum": ["calibrated_probability", "uncalibrated_score", "unknown"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "const": "unknown" } }, "required": ["kind"] },
+          "then": { "properties": { "score": { "type": "null" } } }
+        },
+        {
+          "if": { "properties": { "kind": { "enum": ["calibrated_probability", "uncalibrated_score"] } }, "required": ["kind"] },
+          "then": { "properties": { "score": { "type": "number" } } }
+        }
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "id", "note"],
+        "properties": {
+          "kind": { "enum": ["report", "canonical_bug", "diagnostic_artifact"] },
+          "id": { "type": "string", "minLength": 1 },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "unknown" } }, "required": ["status"] },
+      "then": {
+        "properties": {
+          "statement": { "type": "null" },
+          "confidence": { "properties": { "score": { "type": "null" }, "kind": { "const": "unknown" } } }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "status": { "enum": ["proposed", "supported"] } }, "required": ["status"] },
+      "then": { "properties": { "statement": { "type": "string", "minLength": 1 } } }
+    }
+  ],
+  "$defs": {
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    }
+  }
+}

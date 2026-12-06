@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "report_id": "22222222-2222-5222-8222-222222222222",
+  "revision": 1,
+  "source": {
+    "system": "sample-forum",
+    "native_id": "post-1042",
+    "received_at": "2026-01-15T10:12:00Z"
+  },
+  "reported_at": "2026-01-15T10:10:00Z",
+  "text": "After saving, opening the map closes the game.",
+  "attributes": {
+    "platform": "Windows"
+  }
+}

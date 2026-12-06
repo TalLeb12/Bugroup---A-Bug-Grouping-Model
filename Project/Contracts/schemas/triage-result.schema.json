@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bugroup.example/schemas/triage-result/1.0.0",
+  "title": "Bugroup triage result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "triage_id", "report_id", "status", "predicted_class", "confidence", "reason_codes", "structured"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "triage_id": { "$ref": "#/$defs/uuid" },
+    "report_id": { "$ref": "#/$defs/uuid" },
+    "status": { "enum": ["accepted", "rejected", "review"] },
+    "predicted_class": { "enum": ["valid_bug", "spam", "missing_info", "unknown"] },
+    "confidence": { "$ref": "#/$defs/confidence" },
+    "reason_codes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["low_confidence", "insufficient_information", "invalid_output", "policy_hold", "other"] }
+    },
+    "structured": {
+      "oneOf": [
+        { "$ref": "#/$defs/structured_report" },
+        { "type": "null" }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "accepted" } }, "required": ["status"] },
+      "then": { "properties": { "predicted_class": { "const": "valid_bug" }, "structured": { "$ref": "#/$defs/structured_report" } } }
+    },
+    {
+      "if": { "properties": { "status": { "const": "rejected" } }, "required": ["status"] },
+      "then": { "properties": { "predicted_class": { "const": "spam" } } }
+    },
+    {
+      "if": { "properties": { "status": { "const": "review" } }, "required": ["status"] },
+      "then": { "properties": { "predicted_class": { "enum": ["missing_info", "unknown", "valid_bug", "spam"] } } }
+    }
+  ],
+  "$defs": {
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "confidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["score", "kind"],
+      "properties": {
+        "score": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "kind": { "enum": ["calibrated_probability", "uncalibrated_score", "unknown"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "const": "unknown" } }, "required": ["kind"] },
+          "then": { "properties": { "score": { "type": "null" } } }
+        },
+        {
+          "if": { "properties": { "kind": { "enum": ["calibrated_probability", "uncalibrated_score"] } }, "required": ["kind"] },
+          "then": { "properties": { "score": { "type": "number" } } }
+        }
+      ]
+    },
+    "structured_report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["what_happened", "steps", "location", "frequency", "unknown_fields"],
+      "properties": {
+        "what_happened": { "type": ["string", "null"] },
+        "steps": { "type": "array", "items": { "type": "string" } },
+        "location": { "type": ["string", "null"] },
+        "frequency": { "enum": ["once", "recurring", "always", "unknown"] },
+        "unknown_fields": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["what_happened", "steps", "location", "frequency"] }
+        }
+      }
+    }
+  }
+}

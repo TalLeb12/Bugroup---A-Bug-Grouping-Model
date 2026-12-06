@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "triage_id": "33333333-3333-5333-8333-333333333333",
+  "report_id": "22222222-2222-5222-8222-222222222222",
+  "status": "accepted",
+  "predicted_class": "valid_bug",
+  "confidence": {
+    "score": 0.94,
+    "kind": "uncalibrated_score"
+  },
+  "reason_codes": [],
+  "structured": {
+    "what_happened": "The game crashes when opening the map after saving.",
+    "steps": ["Save the game", "Open the map"],
+    "location": "Map screen",
+    "frequency": "unknown",
+    "unknown_fields": ["frequency"]
+  }
+}

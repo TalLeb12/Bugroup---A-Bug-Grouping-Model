@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bugroup.example/schemas/pair-label/1.0.0",
+  "title": "Bugroup evaluation pair label",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "pair_id", "task", "left_id", "right_id", "label", "review_status", "rationale"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "pair_id": { "$ref": "#/$defs/uuid" },
+    "task": { "enum": ["duplicate", "root_cause"] },
+    "left_id": { "$ref": "#/$defs/uuid" },
+    "right_id": { "$ref": "#/$defs/uuid" },
+    "label": { "enum": ["duplicate", "not_duplicate", "same_root_cause", "different_root_cause", "unknown"] },
+    "review_status": { "enum": ["pending", "reviewed", "adjudicated"] },
+    "rationale": { "type": "string", "minLength": 1 }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "task": { "const": "duplicate" } }, "required": ["task"] },
+      "then": { "properties": { "label": { "enum": ["duplicate", "not_duplicate", "unknown"] } } }
+    },
+    {
+      "if": { "properties": { "task": { "const": "root_cause" } }, "required": ["task"] },
+      "then": { "properties": { "label": { "enum": ["same_root_cause", "different_root_cause", "unknown"] } } }
+    }
+  ],
+  "$defs": {
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    }
+  }
+}
