@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bugroup.example/schemas/root-cause-link/1.0.0",
+  "title": "Bugroup root-cause link",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "link_id", "bug_id", "hypothesis_id", "relation", "review_status", "confidence"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "link_id": { "$ref": "#/$defs/uuid" },
+    "bug_id": { "$ref": "#/$defs/uuid" },
+    "hypothesis_id": { "$ref": "#/$defs/uuid" },
+    "relation": { "enum": ["supports", "caused_by", "not_linked", "unknown"] },
+    "review_status": { "enum": ["pending", "reviewed"] },
+    "confidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["score", "kind"],
+      "properties": {
+        "score": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "kind": { "enum": ["calibrated_probability", "uncalibrated_score", "unknown"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "const": "unknown" } }, "required": ["kind"] },
+          "then": { "properties": { "score": { "type": "null" } } }
+        },
+        {
+          "if": { "properties": { "kind": { "enum": ["calibrated_probability", "uncalibrated_score"] } }, "required": ["kind"] },
+          "then": { "properties": { "score": { "type": "number" } } }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "relation": { "const": "unknown" } }, "required": ["relation"] },
+      "then": { "properties": { "confidence": { "properties": { "score": { "type": "null" }, "kind": { "const": "unknown" } } } } }
+    }
+  ],
+  "$defs": {
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    }
+  }
+}

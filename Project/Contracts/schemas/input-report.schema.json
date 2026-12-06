@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bugroup.example/schemas/input-report/1.0.0",
+  "title": "Bugroup input report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "report_id", "revision", "source", "text"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "report_id": { "$ref": "#/$defs/uuid" },
+    "revision": { "type": "integer", "minimum": 1 },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["system", "native_id", "received_at"],
+      "properties": {
+        "system": { "type": "string", "minLength": 1 },
+        "native_id": { "type": ["string", "null"] },
+        "received_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "reported_at": { "type": ["string", "null"], "format": "date-time" },
+    "text": { "type": "string", "minLength": 1 },
+    "attributes": { "type": "object", "additionalProperties": true }
+  },
+  "$defs": {
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    }
+  }
+}

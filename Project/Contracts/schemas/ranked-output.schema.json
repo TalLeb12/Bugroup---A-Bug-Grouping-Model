@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bugroup.example/schemas/ranked-output/1.0.0",
+  "title": "Bugroup ranked output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "ranking_id", "query_report_id", "status", "candidates"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "ranking_id": { "$ref": "#/$defs/uuid" },
+    "query_report_id": { "$ref": "#/$defs/uuid" },
+    "status": { "enum": ["ranked", "review", "abstain", "no_candidates"] },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rank", "bug_id", "similarity_score", "match_confidence"],
+        "properties": {
+          "rank": { "type": "integer", "minimum": 1 },
+          "bug_id": { "$ref": "#/$defs/uuid" },
+          "similarity_score": { "type": "number", "minimum": -1, "maximum": 1 },
+          "match_confidence": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "required": ["score", "kind"],
+            "properties": {
+              "score": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+              "kind": { "enum": ["calibrated_probability", "uncalibrated_score", "unknown"] }
+            },
+            "allOf": [
+              {
+                "if": { "properties": { "kind": { "const": "unknown" } }, "required": ["kind"] },
+                "then": { "properties": { "score": { "type": "null" } } }
+              },
+              {
+                "if": { "properties": { "kind": { "enum": ["calibrated_probability", "uncalibrated_score"] } }, "required": ["kind"] },
+                "then": { "properties": { "score": { "type": "number" } } }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "enum": ["abstain", "no_candidates"] } }, "required": ["status"] },
+      "then": { "properties": { "candidates": { "maxItems": 0 } } }
+    },
+    {
+      "if": { "properties": { "status": { "enum": ["ranked", "review"] } }, "required": ["status"] },
+      "then": { "properties": { "candidates": { "minItems": 1 } } }
+    }
+  ],
+  "$defs": {
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    }
+  }
+}
