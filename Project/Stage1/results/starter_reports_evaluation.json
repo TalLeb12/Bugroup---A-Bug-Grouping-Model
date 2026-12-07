@@ -1,0 +1,77 @@
+{
+  "dataset": "data\\starter_reports.csv",
+  "dataset_role": "AI-authored development fixture; not representative pilot data",
+  "dataset_version": "starter-dev-2026-12@sha256:46a3fab9c0afdd581e2d076453cd9a9966039a89ee22770e58eb17b23138d658",
+  "split_manifest": "results\\starter_reports_split.json",
+  "seed": 42,
+  "runtime": {
+    "python": "3.12.3",
+    "packages": {
+      "pandas": "3.1.2",
+      "scikit-learn": "1.9.1",
+      "joblib": "1.6.0",
+      "torch": "2.15.0",
+      "transformers": "5.24.1",
+      "jsonschema": "4.26.0"
+    }
+  },
+  "split_method": "seeded repeated GroupShuffleSplit; best size/class balance; groups kept intact",
+  "model_selection": "highest validation Macro-F1; ties use spam precision then lower review rate",
+  "selected_model": "transformer",
+  "spam_precision_target": 0.95,
+  "models": {
+    "baseline": {
+      "configuration": {
+        "algorithm": "TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True) + LogisticRegression(C=10, class_weight='balanced', max_iter=2000)"
+      },
+      "model_path": "saved_models\\baseline_20261207T124847316443Z",
+      "threshold": 0.48514403707362785,
+      "validation": {
+        "threshold": 0.48514403707362785,
+        "macro_f1": 0.6140350877192983,
+        "spam_precision": 1.0,
+        "spam_rejections": 1,
+        "review_rate": 0.5217391304347826,
+        "review_count": 12
+      },
+      "validation_target_met": true,
+      "test": {
+        "threshold": 0.48514403707362785,
+        "macro_f1": 0.6061307113938693,
+        "spam_precision": 1.0,
+        "spam_rejections": 3,
+        "review_rate": 0.4782608695652174,
+        "review_count": 11
+      }
+    },
+    "transformer": {
+      "configuration": {
+        "model": "roberta-base",
+        "resolved_revision": null,
+        "epochs": 8,
+        "batch_size": 16,
+        "learning_rate": 2e-05,
+        "max_length": 128
+      },
+      "model_path": "saved_models\\transformer_20261207T124936057352Z",
+      "threshold": 0.0,
+      "validation": {
+        "threshold": 0.0,
+        "macro_f1": 0.9107142857142857,
+        "spam_precision": 1.0,
+        "spam_rejections": 6,
+        "review_rate": 0.391304347826087,
+        "review_count": 9
+      },
+      "validation_target_met": true,
+      "test": {
+        "threshold": 0.0,
+        "macro_f1": 0.8704453441295547,
+        "spam_precision": 1.0,
+        "spam_rejections": 5,
+        "review_rate": 0.4782608695652174,
+        "review_count": 11
+      }
+    }
+  }
+}

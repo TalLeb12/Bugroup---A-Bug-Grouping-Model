@@ -35,3 +35,23 @@ def report_to_text(report, context):
     if location:
         fields.append(f"location: {location}")
     return " ".join(fields)
+
+
+def canonical_bug_to_report(bug, context="canonical bug"):
+    """Project a canonical bug onto the fields used by the retrieval rankers."""
+    if not isinstance(bug, dict):
+        raise ValueError(f"{context} must be a JSON object")
+    if "what_happened" in bug or "structured" in bug:
+        return bug
+
+    title = bug.get("title")
+    description = bug.get("description")
+    if not isinstance(title, str) or not title.strip():
+        raise ValueError(f"{context}.title must be a non-empty string")
+    if description is not None and not isinstance(description, str):
+        raise ValueError(f"{context}.description must be a string or null")
+    return {
+        "what_happened": title,
+        "steps": [description] if description else [],
+        "location": bug.get("location"),
+    }

@@ -52,10 +52,28 @@ def main():
     parser = argparse.ArgumentParser(description="Evaluate the Stage 1B simplifier")
     parser.add_argument("--backend", choices=["ollama", "claude", "openai"], default=config.LLM_BACKEND)
     parser.add_argument("--model", default=None, help="Override the model name from config.py")
+    parser.add_argument(
+        "--faithfulness-annotations", default=None,
+        help='JSONL with {"report": "...", "faithfulness": "supported|unsupported|uncertain"}',
+    )
     args = parser.parse_args()
 
-    gold = [json.loads(line) for line in config.SIMPLIFIER_GOLD.read_text().splitlines() if line.strip()]
+    gold = [json.loads(line) for line in config.SIMPLIFIER_GOLD.read_text(encoding="utf-8").splitlines()
+            if line.strip()]
+    if not gold:
+        raise ValueError(f"No simplifier gold cases found in {config.SIMPLIFIER_GOLD}")
     simplifier = Simplifier(backend=args.backend, model=args.model)
+
+    annotations = {}
+    if args.faithfulness_annotations:
+        with open(args.faithfulness_annotations, encoding="utf-8") as file:
+            for line_number, line in enumerate(file, start=1):
+                if not line.strip():
+                    continue
+                annotation = json.loads(line)
+                if annotation.get("faithfulness") not in {"supported", "unsupported", "uncertain"}:
+                    raise ValueError(f"Invalid faithfulness annotation at line {line_number}")
+                annotations[annotation["report"]] = annotation["faithfulness"]
 
     results, valid_count = [], 0
     for item in gold:
@@ -65,8 +83,13 @@ def main():
             scores = score_one(predicted, item["expected"])
         except SimplifierError as error:
             predicted, scores = {"error": str(error)}, None
-        results.append({"report": item["report"], "expected": item["expected"],
-                        "predicted": predicted, "scores": scores})
+        results.append({
+            "report": item["report"],
+            "expected": item["expected"],
+            "predicted": predicted,
+            "scores": scores,
+            "faithfulness": annotations.get(item["report"], "pending_manual_review"),
+        })
         print("." if scores else "x", end="", flush=True)
 
     # ---- summary
@@ -77,6 +100,25 @@ def main():
         print("Field accuracy (average over valid outputs):")
         for field in scored[0]:
             print(f"  {field:<14} {sum(s[field] for s in scored) / len(scored):.3f}")
+        print(f"Missing-information decision accuracy: "
+              f"{sum(s['missing_info'] for s in scored) / len(scored):.3f}")
+
+    adjudicated = [
+        result["faithfulness"] for result in results
+        if result["faithfulness"] in {"supported", "unsupported", "uncertain"}
+    ]
+    if adjudicated:
+        supported = adjudicated.count("supported")
+        unsupported = adjudicated.count("unsupported")
+        print(f"Faithfulness annotations: {len(adjudicated)}/{len(results)}")
+        print(f"Supported fields/outputs: {supported}/{len(adjudicated)} "
+              f"({supported / len(adjudicated):.2%})")
+        print(f"Unsupported fields/outputs: {unsupported}/{len(adjudicated)} "
+              f"({unsupported / len(adjudicated):.2%})")
+        print(f"Uncertain: {adjudicated.count('uncertain')}")
+    else:
+        print("Faithfulness: not scored; manually annotate outputs and rerun with "
+              "--faithfulness-annotations.")
 
     # ---- save for the manual faithfulness check
     out_dir = config.PROJECT_DIR / "results"

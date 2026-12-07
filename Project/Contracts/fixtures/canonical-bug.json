@@ -1,9 +1,10 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "bug_id": "44444444-4444-5444-8444-444444444444",
   "status": "active",
   "title": "Opening the map after saving crashes the game",
   "description": "The game exits unexpectedly when the player opens the map after saving.",
+  "report_count": 2,
   "source_reports": [
     {
       "report_id": "22222222-2222-5222-8222-222222222222",

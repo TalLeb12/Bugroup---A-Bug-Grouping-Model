@@ -36,6 +36,11 @@ meaning changes require a major version.
   `source_reports`. On merge, keep the retired bug record and point
   `superseded_by` at the surviving ID; never reuse or silently delete IDs.
   Splits create new bug IDs and update source-report links with an audit trail.
+- `report_count`, when present on a canonical bug, is derived from and must
+  equal the number of entries in `source_reports`; merge code updates it only
+  after an accepted duplicate decision. This optional field is introduced in
+  canonical-bug schema 1.1.0; a merge that adds it upgrades a 1.0.0 record to
+  1.1.0.
 - IDs are not evidence of equivalence. Cross-source duplicate detection uses
   the pair labels and adjudication rules below.
 

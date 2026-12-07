@@ -1,0 +1,1058 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_version": "starter-dev-2026-12@sha256:46a3fab9c0afdd581e2d076453cd9a9966039a89ee22770e58eb17b23138d658",
+  "split_method": "seeded repeated GroupShuffleSplit; best size/class balance; groups kept intact",
+  "seed": 42,
+  "groups": [
+    {
+      "group_id": "016fd0af-6d0e-5dcc-b701-a76e8f6dc601",
+      "split": "train",
+      "member_ids": [
+        "b8ca3957-8e88-515c-bf7c-e881a88b3204"
+      ]
+    },
+    {
+      "group_id": "03d81b84-55c8-5f3a-8369-7a6b82cb1978",
+      "split": "train",
+      "member_ids": [
+        "3d4d8a11-3ee5-5a4d-9be2-5e24933037f8"
+      ]
+    },
+    {
+      "group_id": "041b91b9-135d-59b1-8ddf-fdb674eb20f7",
+      "split": "train",
+      "member_ids": [
+        "79dea872-e830-59c3-b5fe-9af6a250c206"
+      ]
+    },
+    {
+      "group_id": "0478a2a0-def4-575b-8827-a9b033c7d214",
+      "split": "train",
+      "member_ids": [
+        "ecc0b563-3baf-5dbf-b688-950b05b3b91d"
+      ]
+    },
+    {
+      "group_id": "047b7533-0922-57eb-859a-cb381f323280",
+      "split": "validation",
+      "member_ids": [
+        "9e999c6b-4dcf-5cb6-9455-0a3177b85127"
+      ]
+    },
+    {
+      "group_id": "07ddfa33-89ab-594d-bc1b-fa2ecaff03a1",
+      "split": "test",
+      "member_ids": [
+        "70e9c8ca-acf1-5eff-a937-6bf6f9fdb0fd"
+      ]
+    },
+    {
+      "group_id": "0a5e96da-2ca4-56c4-b649-ed4344597709",
+      "split": "train",
+      "member_ids": [
+        "b1dcdbaf-bf1c-5132-abca-94d1bb08bd9c"
+      ]
+    },
+    {
+      "group_id": "0bfba591-6b7f-5bc5-8f62-3bf745102f6a",
+      "split": "train",
+      "member_ids": [
+        "05eb704a-b38d-5c9e-a4a1-d87721be5f94"
+      ]
+    },
+    {
+      "group_id": "0e17f6bd-b3af-5a26-bac2-47f684afa320",
+      "split": "train",
+      "member_ids": [
+        "cc0d215d-114d-5be5-9857-aed249e68956"
+      ]
+    },
+    {
+      "group_id": "0f1e869d-3e77-5d37-ac43-38455be798ee",
+      "split": "train",
+      "member_ids": [
+        "1c837bc6-1b7a-5ea8-b012-474068b3116c"
+      ]
+    },
+    {
+      "group_id": "0ff3e40b-65a3-5e75-a370-901ecfa296a0",
+      "split": "train",
+      "member_ids": [
+        "a0746186-854c-5a5f-84fc-639400aa8cfb"
+      ]
+    },
+    {
+      "group_id": "182f3c73-b4f3-5c1d-b6d8-403147948cc1",
+      "split": "train",
+      "member_ids": [
+        "4de5b7da-1c3e-5804-82fc-1cc96a9d90c3"
+      ]
+    },
+    {
+      "group_id": "19a93d16-4f78-51a5-be27-d1b3e71f3f7f",
+      "split": "train",
+      "member_ids": [
+        "37fec901-0dcf-5675-baac-0044bc40f654"
+      ]
+    },
+    {
+      "group_id": "1b5830a1-64e6-5386-b7fa-440c0ff89286",
+      "split": "train",
+      "member_ids": [
+        "af1c82ae-35e6-5d2f-aa50-62c5dc242b46"
+      ]
+    },
+    {
+      "group_id": "1cbbb71d-0c1a-5103-8bdf-e938b0d78435",
+      "split": "train",
+      "member_ids": [
+        "d3db3e5e-a943-5194-b4a8-bfe2dfa4775b"
+      ]
+    },
+    {
+      "group_id": "1d7232e9-07ac-5ffa-9e7d-b1e2af748d33",
+      "split": "validation",
+      "member_ids": [
+        "7597da1f-a1a2-5dbd-b410-8a986acce47b"
+      ]
+    },
+    {
+      "group_id": "1e544d51-ce07-5eb5-a10d-47cb7df1424b",
+      "split": "train",
+      "member_ids": [
+        "16c79299-def8-598d-b45b-1a971bbf163e"
+      ]
+    },
+    {
+      "group_id": "22a1693d-0bee-570e-aa8e-5f36d288a3e9",
+      "split": "train",
+      "member_ids": [
+        "1b256b97-e6b6-554e-a430-4dde89567df0"
+      ]
+    },
+    {
+      "group_id": "2343527e-5e1e-5809-a459-bc82d5ca3a54",
+      "split": "train",
+      "member_ids": [
+        "51f7eb53-ac3b-5c3c-a5a4-27beabab585f"
+      ]
+    },
+    {
+      "group_id": "23f4aff3-ffdd-562e-a466-493f0ba1b29e",
+      "split": "test",
+      "member_ids": [
+        "d150f6f7-230c-5313-8cd9-8d61bb9e52b3"
+      ]
+    },
+    {
+      "group_id": "275e74e1-4ff6-569f-880c-b269840732f5",
+      "split": "validation",
+      "member_ids": [
+        "5d885ff2-bb24-5f91-8379-4e7845dc4a91"
+      ]
+    },
+    {
+      "group_id": "29725acc-c8b8-5718-a17b-b77663be4b76",
+      "split": "train",
+      "member_ids": [
+        "ec7451cb-016c-5d93-9cd6-a2f095336d7d"
+      ]
+    },
+    {
+      "group_id": "2b792489-6a66-59fd-8e44-6ab4f9873130",
+      "split": "train",
+      "member_ids": [
+        "b3301887-babb-59e5-8315-a4cbc3e215f9"
+      ]
+    },
+    {
+      "group_id": "2c2c0e25-d272-5b01-ac10-014cb4e1aeea",
+      "split": "train",
+      "member_ids": [
+        "94d17068-38c3-53de-be38-a956ca0c3ff4"
+      ]
+    },
+    {
+      "group_id": "2cef23ea-328e-59a5-b2c5-201998b6838d",
+      "split": "train",
+      "member_ids": [
+        "702c6211-31f6-5a2d-9e6e-94ebf5578bae"
+      ]
+    },
+    {
+      "group_id": "30330844-425e-5a99-9b11-0d51965e9aed",
+      "split": "test",
+      "member_ids": [
+        "2b0cfe38-902c-5b22-95a7-a54fb79ca7e2"
+      ]
+    },
+    {
+      "group_id": "309868da-73b7-50db-b95b-eb23d6824e59",
+      "split": "validation",
+      "member_ids": [
+        "8d4935b2-fd7f-5150-a57e-6ceaef47cb29"
+      ]
+    },
+    {
+      "group_id": "3301b157-6061-5039-bfb9-2bb87b61302b",
+      "split": "train",
+      "member_ids": [
+        "2d3abc7f-ff1d-5181-a3fe-774fb9b59218"
+      ]
+    },
+    {
+      "group_id": "33f22da3-4770-53ac-852d-bbb9d76261f9",
+      "split": "train",
+      "member_ids": [
+        "eb14116a-92f8-52ae-b026-ead0a12dba68"
+      ]
+    },
+    {
+      "group_id": "348f1e9b-c205-5401-bfd5-14ad0b1c780c",
+      "split": "train",
+      "member_ids": [
+        "aa9136e0-e073-5b7c-b379-91240529f993"
+      ]
+    },
+    {
+      "group_id": "367d1cbe-1e45-50a0-8833-a9f656a36553",
+      "split": "validation",
+      "member_ids": [
+        "630201b5-7efc-5509-b100-25ca0f5250b8"
+      ]
+    },
+    {
+      "group_id": "39e72d82-7f9e-5840-b8b8-4675aa456ed4",
+      "split": "train",
+      "member_ids": [
+        "7f76ea8e-3aeb-50f4-989a-f179dddb030d"
+      ]
+    },
+    {
+      "group_id": "40fb8668-25a2-5c34-8a2d-7a94d96a8c94",
+      "split": "train",
+      "member_ids": [
+        "be77d5ac-63d5-5eea-a94e-7d70380664c4"
+      ]
+    },
+    {
+      "group_id": "41dd6b07-8838-5c20-afa5-b6e83916d3c1",
+      "split": "test",
+      "member_ids": [
+        "f50358e1-6334-5cc5-94c4-15a84b30eb0f"
+      ]
+    },
+    {
+      "group_id": "41f261e7-7d71-505b-b64c-33785e05fb68",
+      "split": "test",
+      "member_ids": [
+        "1103898e-73a0-5888-a87f-1c2825488bff"
+      ]
+    },
+    {
+      "group_id": "420a1da0-6700-5934-a692-186feeeeb4c3",
+      "split": "train",
+      "member_ids": [
+        "81816b88-4f54-5d36-b0ad-e34199ced1da"
+      ]
+    },
+    {
+      "group_id": "423517f7-27a3-5fa9-a8dd-6a321b7335b0",
+      "split": "validation",
+      "member_ids": [
+        "51c989ea-288d-5588-9ef7-c729fa1ad0b2"
+      ]
+    },
+    {
+      "group_id": "450eb896-2b5b-5642-8d1f-15afbcb0127a",
+      "split": "train",
+      "member_ids": [
+        "357027f2-d3b9-51fe-9371-6edb7832c00d"
+      ]
+    },
+    {
+      "group_id": "45b9e9ce-0976-5a9e-b87b-98ee30840d5c",
+      "split": "train",
+      "member_ids": [
+        "58638ba1-e947-51be-b1b0-f3aa2f0965b0"
+      ]
+    },
+    {
+      "group_id": "4c58fafa-eb18-5dce-a057-76c875d1dde9",
+      "split": "train",
+      "member_ids": [
+        "b6f275b0-b5e5-5c4d-b295-b65f1a336bbd"
+      ]
+    },
+    {
+      "group_id": "4d124d71-9ca2-559e-8092-e866648c8048",
+      "split": "train",
+      "member_ids": [
+        "fa0dec42-03e2-55ea-bf1c-36020274e923"
+      ]
+    },
+    {
+      "group_id": "4dea0435-1e20-5e16-8193-5afd33253e12",
+      "split": "train",
+      "member_ids": [
+        "9d8d5c7c-f40f-5cad-b527-4a41eeb363d9"
+      ]
+    },
+    {
+      "group_id": "4e2e4d7e-5b5b-5aa9-87de-77b601f95bfe",
+      "split": "train",
+      "member_ids": [
+        "e1cc2310-e68d-5ada-a0e8-72fad6c52030"
+      ]
+    },
+    {
+      "group_id": "506c4c1a-d960-5be6-9b8e-66a940ab8c85",
+      "split": "validation",
+      "member_ids": [
+        "c92e0b67-c4e3-5f39-a66c-db07338c70a6"
+      ]
+    },
+    {
+      "group_id": "54d9cb83-a20e-5c57-8950-815c39745cb8",
+      "split": "train",
+      "member_ids": [
+        "ae27861b-7162-50fa-9fa7-28893dc1edf4"
+      ]
+    },
+    {
+      "group_id": "55842e20-0fc5-5006-aad1-c7967707df01",
+      "split": "train",
+      "member_ids": [
+        "fedbad79-c22f-5abe-8d29-00bd15519ba9"
+      ]
+    },
+    {
+      "group_id": "55e1395a-8b19-52ca-8db5-6281fc3269b6",
+      "split": "train",
+      "member_ids": [
+        "224f8c13-d9fe-5180-b456-4483ede6e212"
+      ]
+    },
+    {
+      "group_id": "55e31e54-aa9f-5fb0-84b9-419ae0e0036d",
+      "split": "test",
+      "member_ids": [
+        "266eeaa2-17ef-529b-bcbb-94833ff00169"
+      ]
+    },
+    {
+      "group_id": "569a90dc-565c-5d41-9659-9b9e64a8b2e4",
+      "split": "train",
+      "member_ids": [
+        "04db043d-bf95-5772-850e-9f10407edd85"
+      ]
+    },
+    {
+      "group_id": "57d0c599-b501-569e-9601-588fd8e953b4",
+      "split": "train",
+      "member_ids": [
+        "b51b98a7-1990-5686-8a7a-2871aefd45dd"
+      ]
+    },
+    {
+      "group_id": "58e0f643-e1ff-5e5b-b43b-84cb91c4378d",
+      "split": "train",
+      "member_ids": [
+        "10392a9d-37c8-5248-9d34-c23363dec0e1"
+      ]
+    },
+    {
+      "group_id": "599526c4-222f-5c54-87fe-1655cf83865f",
+      "split": "validation",
+      "member_ids": [
+        "cfa24721-3999-59fb-bd93-10c6b53d2886"
+      ]
+    },
+    {
+      "group_id": "59c4104c-f88b-5148-af83-2e6f79cbcb85",
+      "split": "validation",
+      "member_ids": [
+        "30feffe3-b7c9-5638-b6a2-c48f8d2f26d1"
+      ]
+    },
+    {
+      "group_id": "5d011227-f6b3-5e7e-bd4a-b8c066f0c529",
+      "split": "test",
+      "member_ids": [
+        "b1432945-2725-50ae-918e-a2190b581cf5"
+      ]
+    },
+    {
+      "group_id": "5db930c6-6481-592e-a302-5dc340b40465",
+      "split": "validation",
+      "member_ids": [
+        "94d8e2f0-ddc3-57b1-9592-670239b6f642"
+      ]
+    },
+    {
+      "group_id": "5debd8eb-ab65-5293-b4bf-8bb5b0281dba",
+      "split": "test",
+      "member_ids": [
+        "30e945f0-ab1f-5655-b1b4-8ca2f2a64728"
+      ]
+    },
+    {
+      "group_id": "60957b92-b21b-57d4-a764-7c41e7873cfd",
+      "split": "train",
+      "member_ids": [
+        "d3152308-91ba-5e68-b93e-f5b2136cfae6"
+      ]
+    },
+    {
+      "group_id": "62bde3db-1fdb-533b-8cb9-a6a8abc34b3b",
+      "split": "test",
+      "member_ids": [
+        "37279fc9-6baf-5ac0-86c8-fd14b8fe99d2"
+      ]
+    },
+    {
+      "group_id": "631bddf9-449f-5338-bde9-16229979d2fe",
+      "split": "train",
+      "member_ids": [
+        "3a962ae8-1fc5-55b8-b830-ced565c2c087"
+      ]
+    },
+    {
+      "group_id": "68fba5d9-8d4a-5b02-ac7d-4fc31eba8094",
+      "split": "train",
+      "member_ids": [
+        "446b51e1-2aeb-5974-bc49-f4f9d5676b82"
+      ]
+    },
+    {
+      "group_id": "6a2a0ea1-e13c-5f8b-ba4b-6220f458ca79",
+      "split": "test",
+      "member_ids": [
+        "c05f66a0-ce9b-50ea-8d0b-25a0e8a6e905"
+      ]
+    },
+    {
+      "group_id": "6a761be8-c352-51d4-802f-f601df2002b8",
+      "split": "train",
+      "member_ids": [
+        "186b0766-3dc9-50f2-b37e-e6f2fa4c5143"
+      ]
+    },
+    {
+      "group_id": "6b806c78-7432-5ae5-b85e-a1b359a31af8",
+      "split": "test",
+      "member_ids": [
+        "15566b53-b31e-5651-bb0a-0a168c2bc077"
+      ]
+    },
+    {
+      "group_id": "6bbed4a1-f759-5ae0-b7d4-ecb3ca8099ed",
+      "split": "train",
+      "member_ids": [
+        "28e8da81-9d92-53a5-865d-95b61bdf49fb"
+      ]
+    },
+    {
+      "group_id": "6e9fa339-0d5b-5a76-8af5-6cc6d433102e",
+      "split": "test",
+      "member_ids": [
+        "4fc7ba0f-19f0-552f-bb94-8f175c8a85e7"
+      ]
+    },
+    {
+      "group_id": "6f1ef022-5098-51e1-903a-7a16563f152f",
+      "split": "train",
+      "member_ids": [
+        "ea22ce9f-40de-58f8-a1bf-bf8b41fa1682"
+      ]
+    },
+    {
+      "group_id": "70f468f3-026b-5c0e-8b4e-5207a3092ddb",
+      "split": "train",
+      "member_ids": [
+        "8043cc42-3294-557d-b11e-dfbaa340b552"
+      ]
+    },
+    {
+      "group_id": "71da5fe6-cb28-50d0-b43b-1ee69f04a568",
+      "split": "train",
+      "member_ids": [
+        "3d3463e2-df0c-5139-8f1e-496c8ca76666"
+      ]
+    },
+    {
+      "group_id": "73e7163a-b563-547e-bc2e-9f171244c1b8",
+      "split": "train",
+      "member_ids": [
+        "765cb5d6-2b12-5f8a-9187-a6a1ef124402"
+      ]
+    },
+    {
+      "group_id": "74eb7674-88f4-56a6-aae2-78a67b892960",
+      "split": "train",
+      "member_ids": [
+        "b764d316-1a44-5a1e-b0ba-ba1fe3e8bf31"
+      ]
+    },
+    {
+      "group_id": "78165d95-c90e-5129-99b8-57c3addee742",
+      "split": "train",
+      "member_ids": [
+        "70e5d62d-0aeb-5431-b34f-17982859cef3"
+      ]
+    },
+    {
+      "group_id": "7838da2c-7547-58bb-9c5f-32866e098daf",
+      "split": "train",
+      "member_ids": [
+        "01fcc29b-e83c-5507-86c2-374d7cdb36be"
+      ]
+    },
+    {
+      "group_id": "79b915d3-ed95-5949-965f-6649020e0fa9",
+      "split": "validation",
+      "member_ids": [
+        "c2f17c88-832f-5538-b31f-58bd355c4f2e"
+      ]
+    },
+    {
+      "group_id": "7b0bf80b-31b6-5faf-8b4d-9fdc646d4298",
+      "split": "train",
+      "member_ids": [
+        "722ad5ca-e848-5d81-9599-98d12d527d25"
+      ]
+    },
+    {
+      "group_id": "7de7ea4b-26c7-5a0f-9dd6-d94c147e489c",
+      "split": "train",
+      "member_ids": [
+        "96633603-3419-515b-936e-e489864e3a05"
+      ]
+    },
+    {
+      "group_id": "7ffa8b41-530a-5333-bc40-bbf5d786d0b2",
+      "split": "train",
+      "member_ids": [
+        "abfddcac-8088-5d96-b3a2-25f440791967"
+      ]
+    },
+    {
+      "group_id": "841c6617-f4eb-5157-8104-759676f9aca7",
+      "split": "train",
+      "member_ids": [
+        "e3e29649-5798-5c08-9984-969ac840b20c"
+      ]
+    },
+    {
+      "group_id": "85257ec2-90d8-5f65-bc6a-0d71a1da1d74",
+      "split": "train",
+      "member_ids": [
+        "56fc6f0b-36aa-500f-9d26-31d5c9e5ddb2"
+      ]
+    },
+    {
+      "group_id": "85291d76-576a-5e6c-820e-93f5cd2f6962",
+      "split": "test",
+      "member_ids": [
+        "1fa2f084-5dec-5b34-a24b-049944699c28"
+      ]
+    },
+    {
+      "group_id": "88e555e3-3120-5182-a33e-ab72027e7d1e",
+      "split": "test",
+      "member_ids": [
+        "858d24b7-a1ed-5462-82e3-ae5226263274"
+      ]
+    },
+    {
+      "group_id": "8a7fceec-442c-50ab-93e9-3bbb42e25314",
+      "split": "train",
+      "member_ids": [
+        "a15a5f01-1930-5d6f-9ee7-c3fa0a088210"
+      ]
+    },
+    {
+      "group_id": "8b60d94a-5d93-5ddf-bd39-7fbdbd795c45",
+      "split": "validation",
+      "member_ids": [
+        "7aa5f0fe-8e1e-50e0-a961-a5a022ec8f83"
+      ]
+    },
+    {
+      "group_id": "8da67f88-8975-5a1d-b979-c802458cb71f",
+      "split": "train",
+      "member_ids": [
+        "33c07b1b-91f8-5e99-be5d-38c4ed7426a6"
+      ]
+    },
+    {
+      "group_id": "8ece2c07-0141-5e1a-91f6-184b2598a8c2",
+      "split": "train",
+      "member_ids": [
+        "aeb29556-1681-5b68-8ebe-8f5a9c08c485"
+      ]
+    },
+    {
+      "group_id": "8f0099b7-6a66-52d3-a30c-772cc680fcd7",
+      "split": "train",
+      "member_ids": [
+        "0f3d6586-ac06-5e95-aee0-267157560bd2"
+      ]
+    },
+    {
+      "group_id": "9216021b-f2cb-5499-b3d5-371860614fe1",
+      "split": "train",
+      "member_ids": [
+        "9e929438-c32e-5fa1-9f03-aabae7c857f4"
+      ]
+    },
+    {
+      "group_id": "95ab8d78-36e9-5189-af75-84c3dddec75f",
+      "split": "train",
+      "member_ids": [
+        "7cbe9ca3-b2c7-5c3a-a905-a5ba57487b82"
+      ]
+    },
+    {
+      "group_id": "986f2c5f-e22b-5f42-8535-b7715a4f77a6",
+      "split": "train",
+      "member_ids": [
+        "60ba3efb-7847-5069-8927-fe879b6f0e3f"
+      ]
+    },
+    {
+      "group_id": "9a25bfdd-9e2e-5262-94c6-c5ff7d5bd928",
+      "split": "train",
+      "member_ids": [
+        "c1c4e271-0cf2-5126-bcb2-31ccb156f5f5"
+      ]
+    },
+    {
+      "group_id": "9e93dca1-6b96-573b-bc31-c99ca98d80f4",
+      "split": "validation",
+      "member_ids": [
+        "f04dc8a7-5a23-5466-b6cf-ebebe37f8fdd"
+      ]
+    },
+    {
+      "group_id": "a03b66fc-3e2f-5a7f-b1e3-cdc23a958586",
+      "split": "validation",
+      "member_ids": [
+        "29ef3891-ebfa-5e55-a5b3-858e5b86602a"
+      ]
+    },
+    {
+      "group_id": "a12a5e29-e8f0-5ece-8005-f26b73830ae1",
+      "split": "train",
+      "member_ids": [
+        "3c6cbd8f-7bbd-540e-9f56-ad8fbe08c9e7"
+      ]
+    },
+    {
+      "group_id": "a13e18c3-08c2-55c3-ae6c-695aec8c1c7f",
+      "split": "train",
+      "member_ids": [
+        "865363a3-c7e0-5f72-8829-bb93075c5658"
+      ]
+    },
+    {
+      "group_id": "a32f6afe-bd9f-54bd-84bf-bb30121986f8",
+      "split": "train",
+      "member_ids": [
+        "4ebc273e-b1cb-50b7-91c0-6be5daea9382"
+      ]
+    },
+    {
+      "group_id": "a36f185c-4e41-5a73-8be2-dc408dd6edcd",
+      "split": "train",
+      "member_ids": [
+        "2c6858e4-72b5-5265-a7d2-aab915eadfbb"
+      ]
+    },
+    {
+      "group_id": "a61a8b8f-2e8e-5be1-9d56-cb953a18031d",
+      "split": "train",
+      "member_ids": [
+        "a576b79d-fb9f-5e9e-aa34-057a8803ec7b"
+      ]
+    },
+    {
+      "group_id": "a68c3f8e-bf34-5511-8760-264cfa9bf662",
+      "split": "train",
+      "member_ids": [
+        "08ec3766-f5c2-5a29-b39a-c54738e0fe34"
+      ]
+    },
+    {
+      "group_id": "ae12237b-b0ec-508d-aac6-65b8700366ff",
+      "split": "train",
+      "member_ids": [
+        "259965de-b489-5455-8218-654267127491"
+      ]
+    },
+    {
+      "group_id": "ae1fc1ab-4dd0-5044-9624-4d24df6d51d6",
+      "split": "validation",
+      "member_ids": [
+        "243dea6b-f4f2-5f56-a3ba-ea874250c3a3"
+      ]
+    },
+    {
+      "group_id": "ae2253e5-0b23-5150-a2e2-dd53feab842f",
+      "split": "test",
+      "member_ids": [
+        "a3748478-928c-5d5b-941d-0c12ca206684"
+      ]
+    },
+    {
+      "group_id": "b0358a05-bc12-5b4c-90d6-6b382dd7b884",
+      "split": "test",
+      "member_ids": [
+        "8ec75869-6d6d-534e-b71e-a0c3bb4e0d74"
+      ]
+    },
+    {
+      "group_id": "b2432a2b-c89b-5a18-93a9-e83ac91d90bd",
+      "split": "validation",
+      "member_ids": [
+        "68046624-c921-5b37-8b6b-a2ec0676d195"
+      ]
+    },
+    {
+      "group_id": "b8abf750-94ed-55d1-9336-e0b2662689de",
+      "split": "train",
+      "member_ids": [
+        "a1c33d22-3abb-5dad-b27d-600e428bc78a"
+      ]
+    },
+    {
+      "group_id": "ba13b825-f42d-5ce2-92be-52ceed0e02a3",
+      "split": "train",
+      "member_ids": [
+        "a03636b1-2931-57f0-9080-f6f299452607"
+      ]
+    },
+    {
+      "group_id": "ba81b70a-81ad-50e8-bb55-e95f50601e6f",
+      "split": "train",
+      "member_ids": [
+        "56c5daf7-2d38-566a-abe5-9db1cef21764"
+      ]
+    },
+    {
+      "group_id": "bc36e858-9fde-5dea-baaf-01948edc5560",
+      "split": "train",
+      "member_ids": [
+        "6ae58210-06a9-5219-a771-9f29658f1ac6"
+      ]
+    },
+    {
+      "group_id": "bde1b5a9-e241-5ac9-8da1-939206de8ce5",
+      "split": "train",
+      "member_ids": [
+        "ddea91ca-350e-521a-9b05-5fc40da5da0a"
+      ]
+    },
+    {
+      "group_id": "bf4c3161-df8f-54b6-8631-17dd0efc10ed",
+      "split": "validation",
+      "member_ids": [
+        "fa5749b3-3691-5d93-984d-a7935d101a2b"
+      ]
+    },
+    {
+      "group_id": "c0422463-8782-59ec-a1c2-c2c1c7063f19",
+      "split": "validation",
+      "member_ids": [
+        "36f86344-5715-567a-aaff-192c07e54ffe"
+      ]
+    },
+    {
+      "group_id": "c0647432-fc26-5f70-97ba-10d05eb25c8f",
+      "split": "train",
+      "member_ids": [
+        "feb2b2e1-2d0b-5a8f-ab43-6163f28b1735"
+      ]
+    },
+    {
+      "group_id": "c0dc9f64-dce8-5417-bdb3-a5045bf97e35",
+      "split": "validation",
+      "member_ids": [
+        "0b0edec2-4d15-5827-afb4-0fe1160d25d9"
+      ]
+    },
+    {
+      "group_id": "c1836529-1b7d-5ff1-a22a-293b7b57832e",
+      "split": "train",
+      "member_ids": [
+        "cb1ee105-6de8-54d1-bbde-ad1294ed21ac"
+      ]
+    },
+    {
+      "group_id": "c22acbe8-7e4b-5779-81e7-72479a63d8ff",
+      "split": "train",
+      "member_ids": [
+        "146f6c4f-8047-555d-9741-0491450d6356"
+      ]
+    },
+    {
+      "group_id": "c5e7df50-b445-53f5-9f55-0f9e9457458b",
+      "split": "train",
+      "member_ids": [
+        "f1714fcc-3e9d-5df3-a7aa-1fb7b25f10b3"
+      ]
+    },
+    {
+      "group_id": "c9459e70-7165-5f49-8782-0044058242ac",
+      "split": "train",
+      "member_ids": [
+        "cfed517d-e0c2-5783-95c3-a03d3f18a06e"
+      ]
+    },
+    {
+      "group_id": "c979de98-a6c7-5341-b6c1-2b7da99dbd3d",
+      "split": "validation",
+      "member_ids": [
+        "fae7762b-7c7a-5ddf-be3c-40f1b3793215"
+      ]
+    },
+    {
+      "group_id": "cb788b11-c64c-5aa6-91ce-2f77bf967229",
+      "split": "test",
+      "member_ids": [
+        "fecb94f5-4228-5c7f-ad62-296ea8857183"
+      ]
+    },
+    {
+      "group_id": "cc5ae7a0-726f-5bf7-9e96-be545d5003d8",
+      "split": "train",
+      "member_ids": [
+        "6034abd8-bd3a-5424-924f-96e9af0e0805"
+      ]
+    },
+    {
+      "group_id": "cc741c0e-9929-5914-bb2f-96fa692a2e78",
+      "split": "train",
+      "member_ids": [
+        "3851f740-e57d-540e-86ea-96a24230c2e6"
+      ]
+    },
+    {
+      "group_id": "cf1833d2-28b8-5a3f-af31-44c5ff7dd3e6",
+      "split": "test",
+      "member_ids": [
+        "6683910e-95e9-5013-be0f-01f99ceb0436"
+      ]
+    },
+    {
+      "group_id": "d19c2daf-8ced-5ee3-ad15-20ac5feff523",
+      "split": "test",
+      "member_ids": [
+        "f9b6fb1d-c038-53bf-b8c6-0d918aee6008"
+      ]
+    },
+    {
+      "group_id": "d335426f-d795-502e-bc73-a965e5a94456",
+      "split": "train",
+      "member_ids": [
+        "f9e39ebe-2460-59e1-b123-71d138a7ecdb"
+      ]
+    },
+    {
+      "group_id": "d3560731-d206-5d0b-a67a-1c652a5cd72d",
+      "split": "train",
+      "member_ids": [
+        "5f39f62f-0fcb-51e7-80b6-292155d73dc8"
+      ]
+    },
+    {
+      "group_id": "d425ce7c-870e-5f9f-9f62-bacc06339e6a",
+      "split": "train",
+      "member_ids": [
+        "74357f9a-fff4-55bc-aeab-9f4071a92102"
+      ]
+    },
+    {
+      "group_id": "d42b5e34-13bd-53f1-9df1-f179ac285b83",
+      "split": "train",
+      "member_ids": [
+        "6cda7557-335f-5b62-b125-7790dffa17d8"
+      ]
+    },
+    {
+      "group_id": "d7e1efba-f61c-5e17-a370-89b864ef8104",
+      "split": "validation",
+      "member_ids": [
+        "97d7c053-77bf-5719-94be-a64ca3d1e430"
+      ]
+    },
+    {
+      "group_id": "df0e17e9-0920-5f6a-9f25-98cf82d814c8",
+      "split": "train",
+      "member_ids": [
+        "14d62dd4-0d4a-52d9-80b2-d3cb95621c43"
+      ]
+    },
+    {
+      "group_id": "df8e39c3-232f-545d-8341-fec1e80184a9",
+      "split": "train",
+      "member_ids": [
+        "570fa222-e2fc-5f32-9116-635fec068af4"
+      ]
+    },
+    {
+      "group_id": "e0f47fc7-4b10-510f-a335-4faf18ec7e1d",
+      "split": "test",
+      "member_ids": [
+        "2b320b43-0df0-522c-bdda-b7d10172f2b5"
+      ]
+    },
+    {
+      "group_id": "e3355857-d9a4-5b6d-9642-ce2f9989c256",
+      "split": "train",
+      "member_ids": [
+        "6e05c326-f468-5fcd-bfc9-504f9e436692"
+      ]
+    },
+    {
+      "group_id": "e3c5e16a-cf17-506e-8df2-619325eee65e",
+      "split": "test",
+      "member_ids": [
+        "17d55976-b9c2-56f3-9657-228137d88c36"
+      ]
+    },
+    {
+      "group_id": "e430e3a4-b2d3-5e4c-b38f-4f9ca1c8a367",
+      "split": "train",
+      "member_ids": [
+        "28ca46a2-c439-5e47-8682-b8794260ad59"
+      ]
+    },
+    {
+      "group_id": "e4c9aa3b-c761-5596-a826-be30d2cf796c",
+      "split": "train",
+      "member_ids": [
+        "c076fe8e-5f57-5db8-b196-a4d19cdd16a8"
+      ]
+    },
+    {
+      "group_id": "e4e7e958-1ab3-5966-a9d7-8538f3086cad",
+      "split": "test",
+      "member_ids": [
+        "13680960-ee36-518d-a858-9f14b023d9b3"
+      ]
+    },
+    {
+      "group_id": "e52e0342-eff1-5868-86d2-9e3fddc0ed68",
+      "split": "train",
+      "member_ids": [
+        "46ddc2c1-3d29-5060-b8cc-3950c9bd7e8f"
+      ]
+    },
+    {
+      "group_id": "e66b03ce-aca2-558e-b12d-c297a6df6d69",
+      "split": "train",
+      "member_ids": [
+        "bf285d35-af5c-5ec3-bb39-123dc45fa7d8"
+      ]
+    },
+    {
+      "group_id": "e9d8b704-f72c-50db-b10f-b0a89c62fa9e",
+      "split": "test",
+      "member_ids": [
+        "26d365b7-a84b-5f62-ac09-da062848c245"
+      ]
+    },
+    {
+      "group_id": "ea1eeb3b-2787-5c65-b9ce-679acc7ec2a6",
+      "split": "train",
+      "member_ids": [
+        "45ffc215-7103-50fb-a882-974c3f44094d"
+      ]
+    },
+    {
+      "group_id": "eb59bb5e-b399-5c19-b2e1-c569b5a2d0b6",
+      "split": "train",
+      "member_ids": [
+        "517766c1-182e-53bb-8766-33198afd2d29"
+      ]
+    },
+    {
+      "group_id": "ebc6dc4e-6bac-5cac-8d24-f3bd6833359e",
+      "split": "train",
+      "member_ids": [
+        "11a72350-d9d2-5837-a4b5-2ff867f3c1b6"
+      ]
+    },
+    {
+      "group_id": "f2b08ebf-c67a-5394-a624-af300ef5c0c4",
+      "split": "train",
+      "member_ids": [
+        "1538f18a-6d6e-550b-ba64-c074da97b8c2"
+      ]
+    },
+    {
+      "group_id": "f59d4287-63da-51ba-984a-8b4adedd19ba",
+      "split": "validation",
+      "member_ids": [
+        "8d05d2d6-e31e-5e83-9bf3-95def7f45686"
+      ]
+    },
+    {
+      "group_id": "f64e7aac-96b1-5aa2-b140-7dce0ffee131",
+      "split": "validation",
+      "member_ids": [
+        "c28d2176-87ee-5b5c-8ab3-e6b9341f5371"
+      ]
+    },
+    {
+      "group_id": "f6d24ed9-e915-5b89-a6bd-f2e973e0870a",
+      "split": "train",
+      "member_ids": [
+        "4b38afb0-ea75-54ab-ae5e-5275d35ba5ae"
+      ]
+    },
+    {
+      "group_id": "f88853bb-d0c4-57dd-b746-73939dffdd67",
+      "split": "train",
+      "member_ids": [
+        "7bcadf18-aa53-5839-af39-268736238a6f"
+      ]
+    },
+    {
+      "group_id": "fa2d7a40-adb5-5555-864e-7e5d19b257ab",
+      "split": "train",
+      "member_ids": [
+        "6f00a048-dff9-5b45-9621-1eef70d749c8"
+      ]
+    },
+    {
+      "group_id": "fa6a08e2-0be6-549c-bde6-5af458dca51d",
+      "split": "train",
+      "member_ids": [
+        "9a3cd396-3543-5232-937c-8628729393ed"
+      ]
+    },
+    {
+      "group_id": "fb4cf18c-40ec-5ffb-9cc5-dc491960bcf0",
+      "split": "train",
+      "member_ids": [
+        "6a5e2375-efdc-5000-bc95-0d982a21dc70"
+      ]
+    },
+    {
+      "group_id": "fb4dd803-c17a-5bf5-ba8c-f57cc9d9e2d1",
+      "split": "train",
+      "member_ids": [
+        "2afbb0b3-f6e4-58b9-9c67-b0aaacce4020"
+      ]
+    },
+    {
+      "group_id": "fbc204ad-f75b-5eb3-b4e2-56e680f5979d",
+      "split": "train",
+      "member_ids": [
+        "6211679c-7af4-5d1b-b343-6b23a3c985cd"
+      ]
+    }
+  ]
+}

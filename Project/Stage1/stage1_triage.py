@@ -1,81 +1,124 @@
 """
-Stage 1 - Triage. Connects Stage 1A (classifier) and Stage 1B (simplifier).
+Stage 1 triage with output records validated against package 0's schema.
 
-Every report gets one of three decisions:
-    accepted  -> a valid bug, passed on with its structured (JSON) form
-    rejected  -> spam
-    review    -> missing info, or the system is unsure (real bugs are never thrown away)
-
-Flow:
-    report --> [1A classifier] --spam--------------------------> rejected
-                     |        --missing_info------------------> review
-                     |        --unsure (low confidence)-------> review
-                     v valid_bug
-               [1B simplifier] --too vague / broken output----> review
-                     |
-                     v
-                  accepted (+ structured report)
-
-Run from the project folder:
-    python stage1_triage.py "I saved, opened the map and it crashed to desktop"
-    python stage1_triage.py --file my_reports.txt          (one report per line)
-    python stage1_triage.py --classifier saved_models/transformer --backend claude "..."
+Run from the Stage1 folder:
+    python stage1_triage.py "I saved, opened the map and it crashed"
 """
 import argparse
 import json
+import uuid
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Optional
+
+import numpy as np
+from jsonschema import FormatChecker, validate
 
 import config
 from stage1a_classifier import load_classifier
 from stage1b_simplifier import Simplifier, SimplifierError
 
 
+def _read_schema(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
 @dataclass
 class TriageResult:
-    report: str
-    decision: str                 # "accepted" | "rejected" | "review"
-    reason: str                   # why, in plain words
-    predicted_label: str          # what 1A said
-    confidence: float             # how sure 1A was (0-1)
-    structured: Optional[dict] = None   # 1B output, only for accepted reports
+    schema_version: str
+    triage_id: str
+    report_id: str
+    status: str
+    predicted_class: str
+    confidence: dict
+    reason_codes: list[str]
+    structured: Optional[dict]
 
 
 class Triage:
-    def __init__(self, classifier, simplifier, confidence_threshold=config.CONFIDENCE_THRESHOLD):
+    def __init__(self, classifier, simplifier, confidence_threshold=None):
         self.classifier = classifier
         self.simplifier = simplifier
+        if confidence_threshold is None:
+            confidence_threshold = getattr(
+                classifier, "confidence_threshold", config.CONFIDENCE_THRESHOLD
+            )
+        if not 0 <= confidence_threshold <= 1:
+            raise ValueError("confidence_threshold must be between 0 and 1")
         self.confidence_threshold = confidence_threshold
+        self.output_schema = _read_schema(config.TRIAGE_RESULT_SCHEMA)
+        self.input_schema = _read_schema(config.INPUT_REPORT_SCHEMA)
 
-    def process(self, report: str) -> TriageResult:
-        # ---- Stage 1A: what kind of report is this?
-        probabilities = self.classifier.predict_proba([report])[0]
-        best = probabilities.argmax()
-        label, confidence = config.LABELS[best], float(probabilities[best])
+    def process_input(self, input_report: dict) -> TriageResult:
+        """Validate a package 0 input-report record before triaging it."""
+        validate(instance=input_report, schema=self.input_schema, format_checker=FormatChecker())
+        return self.process(input_report["text"], report_id=input_report["report_id"])
 
-        def result(decision, reason, structured=None):
-            return TriageResult(report, decision, reason, label, round(confidence, 3), structured)
+    def process(self, report: str, report_id=None) -> TriageResult:
+        if not isinstance(report, str) or not report.strip():
+            raise ValueError("report must be a non-empty string")
+        report_id = str(uuid.UUID(str(report_id))) if report_id else str(uuid.uuid4())
+        probabilities = np.asarray(self.classifier.predict_proba([report]), dtype=float)
+        if probabilities.shape != (1, len(config.LABELS)):
+            raise ValueError(
+                f"Classifier returned shape {probabilities.shape}; "
+                f"expected (1, {len(config.LABELS)})"
+            )
+        scores = probabilities[0]
+        if (not np.isfinite(scores).all() or (scores < 0).any() or (scores > 1).any()
+                or not np.isclose(scores.sum(), 1.0, atol=1e-5)):
+            raise ValueError("Classifier returned invalid class probabilities")
+        best = int(scores.argmax())
+        label, confidence = config.LABELS[best], float(scores[best])
 
-        if confidence < self.confidence_threshold:
-            return result("review", f"classifier unsure (confidence {confidence:.2f})")
+        def result(status, reason_codes, structured=None):
+            output = TriageResult(
+                schema_version="1.0.0",
+                triage_id=str(uuid.uuid4()),
+                report_id=report_id,
+                status=status,
+                predicted_class=label,
+                confidence={"score": round(confidence, 6), "kind": "uncalibrated_score"},
+                reason_codes=reason_codes,
+                structured=structured,
+            )
+            validate(
+                instance=asdict(output),
+                schema=self.output_schema,
+                format_checker=FormatChecker(),
+            )
+            return output
+
+        if confidence <= self.confidence_threshold:
+            return result("review", ["low_confidence"])
         if label == "spam":
-            return result("rejected", "classified as spam")
+            return result("rejected", [])
         if label == "missing_info":
-            return result("review", "classified as missing info")
+            return result("review", ["insufficient_information"])
 
-        # ---- Stage 1B: a valid bug, so simplify it
         try:
-            structured = self.simplifier.simplify(report)
-        except SimplifierError as error:
-            return result("review", f"simplifier failed: {error}")
+            simplified = self.simplifier.simplify(report)
+        except SimplifierError:
+            return result("review", ["invalid_output"])
 
-        if structured.missing_info:
-            return result("review", "simplifier could not tell what happened", structured.model_dump())
-        return result("accepted", "valid bug", structured.model_dump())
+        if simplified.missing_info or not simplified.what_happened:
+            return result("review", ["insufficient_information"])
+
+        structured = simplified.model_dump(exclude={"missing_info"})
+        unknown_fields = []
+        if not structured["what_happened"]:
+            unknown_fields.append("what_happened")
+        if not structured["steps"]:
+            unknown_fields.append("steps")
+        if not structured["location"]:
+            unknown_fields.append("location")
+        if structured["frequency"] == "unknown":
+            unknown_fields.append("frequency")
+        structured["unknown_fields"] = unknown_fields
+        return result("accepted", [], structured)
 
     def process_many(self, reports):
-        return [self.process(r) for r in reports]
+        return [self.process(report) for report in reports]
 
 
 def main():
@@ -85,28 +128,31 @@ def main():
     parser.add_argument("--classifier", default=config.MODELS_DIR / "baseline",
                         help="Folder of a trained classifier")
     parser.add_argument("--backend", choices=["ollama", "claude", "openai"], default=config.LLM_BACKEND)
+    parser.add_argument("--threshold", type=float, default=None,
+                        help="Override the validation-selected model threshold")
     parser.add_argument("--out", default=config.PROJECT_DIR / "results" / "triage_results.json",
                         help="Where to save the results (JSON file)")
     args = parser.parse_args()
 
     reports = list(args.reports)
     if args.file:
-        with open(args.file, encoding="utf-8") as f:
-            reports += [line.strip() for line in f if line.strip()]
+        with open(args.file, encoding="utf-8") as file:
+            reports += [line.strip() for line in file if line.strip()]
     if not reports:
         parser.error("give at least one report, or --file")
 
-    triage = Triage(load_classifier(args.classifier), Simplifier(backend=args.backend))
-    results = [asdict(r) for r in triage.process_many(reports)]
-
-    # Show in the terminal...
+    triage = Triage(
+        load_classifier(args.classifier),
+        Simplifier(backend=args.backend),
+        confidence_threshold=args.threshold,
+    )
+    results = [asdict(result) for result in triage.process_many(reports)]
     for result in results:
         print(json.dumps(result, indent=2, ensure_ascii=False))
 
-    # ...and save to a file (each run overwrites it; use --out for a different name).
     out_file = Path(args.out)
     out_file.parent.mkdir(parents=True, exist_ok=True)
-    out_file.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
+    out_file.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"\nSaved {len(results)} results to {out_file.resolve()}")
 
 

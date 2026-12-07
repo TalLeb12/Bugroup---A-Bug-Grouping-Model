@@ -80,6 +80,17 @@ class EmbeddingDuplicateChecker:
             if match["similarity"] >= threshold
         ]
 
+    def retrieve_candidates(self, report, k, threshold=0.0):
+        if k < 1:
+            raise ValueError("k must be at least 1")
+        if not 0 <= threshold <= 1:
+            raise ValueError("threshold must be between 0 and 1")
+        return [
+            match
+            for match in self.rank_reports(report)
+            if match["similarity"] >= threshold
+        ][:k]
+
 
 def _read_json(path):
     with Path(path).open(encoding="utf-8") as file:

@@ -1,9 +1,9 @@
 
-# Stage 2: duplicate candidates
+# Stage 2: duplicate candidates and merge decisions
 
-Stage 2 compares structured reports with a pretrained Sentence-Transformers
-model using local embeddings. Similarity does not prove two reports share a
-root cause, so treat matches as candidates for review.
+Stage 2 preserves the TF-IDF and pretrained Sentence-Transformers embedding
+rankers as retrieval baselines. Similarity does not prove two reports describe
+the same actionable bug; final merges require an explicit LLM decision.
 
 ## Install Stage 2 dependencies
 
@@ -100,3 +100,69 @@ against the agreed definition. Treat its scores as development-set results,
 not an unbiased estimate of production accuracy. Once real reports become
 available, add a separate representative, human-labeled set before making
 reliability claims.
+
+## Safe match and merge flow
+
+The original TF-IDF implementation is available as `tfidf_checker.py`. Both
+rankers expose `rank_reports()` and `retrieve_candidates(report, k, threshold)`
+with collection indexes and similarity scores. Existing `embedding_checker.py`
+and its `find_candidates()` command remain available.
+
+`match_report.py` retrieves at most `k` canonical bugs, then asks a local
+Ollama model to return exactly one of `merge`, `do_not_merge`, or `abstain`
+with a short rationale. Vague reports (fewer than two informative symptom
+words or no reproduction steps/location) abstain before an LLM call. The
+runtime checks candidates in rank order and stops at the first accepted match,
+so an incoming report can update no more than one canonical bug. Only `merge`
+appends the report ID to `source_reports` and updates `report_count`; all other
+outcomes leave bug records unchanged. Invalid LLM output is an error, never a
+merge fallback.
+
+From `Project/Stage2` (Ollama must be running and the selected model available):
+
+```powershell
+python evaluate_matching.py --pairs real_pilot_groups.jsonl `
+  --llm-model qwen2.5 --output calibration.json
+python match_report.py --new incoming.json --collection canonical_bugs.json `
+  --output updated_bugs.json --audit decision.json --calibration calibration.json
+```
+
+The match command requires the calibration output so it uses the retrieval
+threshold, `k`, ranker, and models selected on validation data rather than
+unvalidated command defaults.
+
+The JSON audit includes the decision, rationale, threshold, `k`, scored
+candidates, candidate-level decisions, selected bug ID, and timestamp. The
+canonical-bug schema 1.1.0 permits `report_count`; when present, it must equal
+the number of source reports. A successful merge upgrades a 1.0.0 canonical
+bug record to 1.1.0 before adding the count.
+
+## Validation and pilot evaluation
+
+`evaluate_matching.py` selects threshold and `k` using only `validation`
+groups, then reports held-out `test` metrics for cosine-only and
+embedding-plus-LLM decisions. Selection is precision-first (recall and F1
+break ties). Metrics include pairwise precision, recall, F1, coverage,
+abstentions, and candidate recall@k; abstentions are not counted as true
+negatives. Use `--ranker tfidf` to evaluate the preserved TF-IDF baseline
+instead of embeddings.
+
+The evaluator requires JSONL candidate groups. Each line contains
+`query_id`, `query_report_id`, `split` (`train`, `validation`, or `test`),
+`dataset_type` (for example `real-pilot`), `report_a`, and `candidates`.
+Each candidate has a unique `candidate_id`, `report`, `label`
+(`duplicate`, `not_duplicate`, or `unknown`), and `review_status`
+(`reviewed` or `adjudicated`). Keep every report/candidate ID in one split;
+the evaluator rejects cross-split leakage. `unknown` labels are excluded from
+pair metrics and abstentions are reported separately.
+
+```powershell
+python evaluate_matching.py --pairs real_pilot_groups.jsonl `
+  --llm-model qwen2.5 --thresholds 0.5 0.6 0.7 0.8 0.9 --k-values 1 3 5 10 `
+  --output evaluation.json
+```
+
+No real-pilot labeled group dataset is included in this repository. Therefore
+this code enables reproducible pilot metrics but does not claim or fabricate
+real-pilot results. The existing 24 synthetic pairs remain development
+fixtures and are not suitable for validation/test threshold selection.

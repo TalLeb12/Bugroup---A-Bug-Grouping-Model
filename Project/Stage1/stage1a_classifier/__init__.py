@@ -24,12 +24,18 @@ def create_classifier(model_type: str):
     return _get_class(model_type)()
 
 
-def save_classifier(classifier, folder):
+def save_classifier(classifier, folder, confidence_threshold=None):
     classifier.save(folder)
-    (Path(folder) / META_FILE).write_text(json.dumps({"model_type": classifier.model_type}))
+    metadata = {"model_type": classifier.model_type}
+    if confidence_threshold is not None:
+        metadata["confidence_threshold"] = float(confidence_threshold)
+    (Path(folder) / META_FILE).write_text(json.dumps(metadata), encoding="utf-8")
 
 
 def load_classifier(folder):
     """Load any saved classifier; the folder itself records which type it is."""
-    meta = json.loads((Path(folder) / META_FILE).read_text())
-    return _get_class(meta["model_type"]).load(folder)
+    meta = json.loads((Path(folder) / META_FILE).read_text(encoding="utf-8"))
+    classifier = _get_class(meta["model_type"]).load(folder)
+    if "confidence_threshold" in meta:
+        classifier.confidence_threshold = float(meta["confidence_threshold"])
+    return classifier

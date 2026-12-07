@@ -1,112 +1,124 @@
-# Bugroup – Stage 1: Triage
+# Bugroup Stage 1: triage
 
-Takes a free-text player report and decides: **accepted** (valid bug, with a structured JSON form), **rejected** (spam), or **review** (missing info, or the system is unsure).
+Stage 1 classifies a report, routes uncertain or incomplete cases to review,
+and simplifies actionable reports into package 0's shared JSON contract.
+Only accepted reports proceed automatically.
 
-```
-report ──► 1A classifier ──spam──────────────────────► rejected
-                │        ──missing_info / unsure─────► review
-                ▼ valid_bug
-           1B simplifier ──too vague / broken JSON───► review
-                │
-                ▼
-             accepted  + {steps, what_happened, location, frequency}
-```
+## Setup and configuration
 
-## Project layout
+Use Python 3.10+ and install `requirements.txt`. Transformer training also
+requires PyTorch and downloads `roberta-base` from Hugging Face when it is not
+cached. The simplifier backend is set in `config.py` (`ollama`, `claude`, or
+`openai`); configured model identifiers are `qwen2.5:7b`, `claude-haiku-5-5`,
+and `gpt-4o-mini`, respectively. API backends require their provider's
+environment variable. Ollama runs locally at `OLLAMA_URL`.
 
-```
-bugroup_stage1/
-├── config.py                  ← every setting (paths, models, thresholds) in one place
-├── stage1_triage.py           ← connects 1A and 1B: run this on reports
-├── stage1a_classifier/        ← 1A: valid_bug / spam / missing_info
-│   ├── data.py                   load the CSV, split 70/15/15
-│   ├── base.py                   the interface every classifier follows
-│   ├── baseline.py               TF-IDF + Logistic Regression (baseline)
-│   ├── transformer.py            fine-tuned RoBERTa (proposed method)
-│   ├── metrics.py                Macro-F1, spam Precision, confusion matrix
-│   └── train.py                  train + evaluate + save
-├── stage1b_simplifier/        ← 1B: free text → fixed JSON
-│   ├── schema.py                 the JSON format (checked with pydantic)
-│   ├── prompts.py                the LLM instructions – edit wording here
-│   ├── llm_clients.py            Ollama / Claude / OpenAI, same interface
-│   ├── simplifier.py             call LLM, parse JSON, retry if broken
-│   └── evaluate.py               JSON validity + field accuracy
-└── data/
-    ├── starter_reports.csv       150 labeled reports (50 per class)
-    └── simplifier_gold.jsonl     15 reports with hand-written correct JSON
+The classifier sets a random seed for split creation and training. The
+transformer model identifier is configured as `TRANSFORMER_NAME`; its upstream
+revision is not pinned, so fully repeatable transformer runs should record and
+reuse the exact downloaded model revision and software environment.
+
+## Reproducible classifier evaluation
+
+Run commands from this `Stage1` directory:
+
+```powershell
+python -m stage1a_classifier.train --model both --data data\pilot.csv `
+  --dataset-version pilot-2026-01 `
+  --split-manifest results\pilot-2026-01-splits.json
 ```
 
-## 1. What to install
+The CSV requires `text,label`, with labels `valid_bug`, `spam`, or
+`missing_info`. For production evaluation, also provide stable UUID
+`report_id` values and a `group_id` shared by all revisions, rewrites,
+translations, copies, and reports for the same bug. If IDs are omitted,
+report IDs are generated from the dataset version and row position; only
+identical normalized text is grouped automatically. The manifest version
+includes the dataset's SHA-256 fingerprint, even when a human-readable
+`--dataset-version` is supplied. The system cannot reliably
+discover paraphrases, so assign their group IDs before splitting.
 
-**Python 3.10+**, then in the project folder:
+The runner creates a package 0 split manifest and will reuse it without
+changing assignments. It errors if the dataset version, seed, or group
+membership differs; use a new version and manifest path for a genuinely new
+dataset. Splits are approximate 70/15/15 by whole group. A seeded search picks
+the best size/class balance from group-safe candidates; infeasible
+stratification and small-group limitations must be reported rather than
+breaking groups.
 
-```bash
-python -m venv .venv
-# Windows: .venv\Scripts\activate      Mac/Linux: source .venv/bin/activate
+Both classifiers use the same persisted split. The review threshold is tuned
+only on validation data: maximize automation coverage while meeting the
+configured spam-precision target (`SPAM_PRECISION_TARGET`, default 0.95).
+Scores at or below the selected threshold and all missing-info predictions go
+to review. If the target cannot be reached,
+the runner reports that and avoids automatic spam rejections. Model selection
+uses validation Macro-F1 (ties: spam precision, then lower review rate). The
+held-out test is evaluated only after these choices; it must not be used to
+change the model, threshold, prompt, or configuration.
 
-# PyTorch with GPU support – pick your CUDA version at https://pytorch.org/get-started/locally/
-# e.g.:
-pip install torch --index-url https://download.pytorch.org/whl/cu124
+Reported Macro-F1 is over raw classifier labels for all reports. Spam
+precision is among high-confidence automatic spam rejections, and review rate
+includes both below-threshold predictions and all `missing_info` predictions.
+The split manifest, model-specific validation/test metrics, and selected
+model are saved under `results/`; each trained model stores its selected
+threshold for use by `stage1_triage.py`. Model directories are not overwritten;
+when a default directory already exists, a run-specific directory is created.
+Model weights are ignored by Git; use the relative `model_path` in the
+evaluation JSON with `--classifier`.
 
-pip install -r requirements.txt
-```
+## Stage 1 output contract
 
-Check the GPU is visible: `python -c "import torch; print(torch.cuda.is_available())"` → should print `True`.
+Every triage result is validated against
+`../Contracts/schemas/triage-result.schema.json`; package 0 input records can
+be passed through `Triage.process_input()` and are validated against the
+input-report schema. Results contain the required version and UUIDs, a
+workflow status, predicted class, explicitly uncalibrated classifier score,
+contract reason codes, and either a contract-shaped structured report or
+`null`. Unknown simplified fields are listed in `unknown_fields`. Invalid
+LLM JSON and missing information route to review, not rejection. Plain-text
+CLI inputs are a convenience mode that creates a new report UUID per run.
 
-**For the simplifier, pick at least one:**
-
-| Backend | What to do |
-|---|---|
-| `ollama` (local, free) | Install Ollama from https://ollama.com, then `ollama pull qwen2.5:7b`. Keep Ollama running. Needs ~8 GB RAM/VRAM. |
-| `claude` | Get an API key from https://console.anthropic.com, then set `ANTHROPIC_API_KEY` |
-| `openai` | Get an API key from https://platform.openai.com, then set `OPENAI_API_KEY` |
-
-Setting a key: Mac/Linux `export ANTHROPIC_API_KEY=sk-...` · Windows PowerShell `$env:ANTHROPIC_API_KEY="sk-..."`
-
-## 2. Run it
-
-All commands are run **from the `bugroup_stage1` folder**.
-
-```bash
-# 1A – train and evaluate (prints validation + TEST scores, saves to saved_models/)
-python -m stage1a_classifier.train --model baseline
-python -m stage1a_classifier.train --model transformer     # downloads roberta-base the first time
-
-# 1B – evaluate the simplifier against the gold answers
-python -m stage1b_simplifier.evaluate --backend ollama
-python -m stage1b_simplifier.evaluate --backend claude
-
-# Full Stage 1 on your own reports
+```powershell
 python stage1_triage.py "When I open the map after saving the game crashes"
-python stage1_triage.py --file reports.txt --classifier saved_models/transformer --backend claude
+python stage1_triage.py --file reports.txt --classifier saved_models\baseline `
+  --backend ollama
+python -m stage1b_simplifier.evaluate --backend ollama
 ```
 
-## 3. What the numbers mean
+## Simplifier evaluation
 
-**1A** – *Macro-F1* averages F1 over the three classes equally. *Spam Precision* = of everything called spam, how much really was; low spam precision means real bugs are being thrown away, so this is the one to protect. The confusion matrix shows which classes get mixed up. Training also prints how many validation reports would go to review at the current `CONFIDENCE_THRESHOLD`; tune it in `config.py`.
+The gold set is a development fixture. The evaluator reports schema/JSON
+validity, per-field exact or overlap accuracy, and missing-information
+decision accuracy. It saves every output for human faithfulness review.
+Faithfulness cannot be inferred reliably from word overlap; annotate each
+report as `supported`, `unsupported`, or `uncertain` in a JSONL file and rerun:
 
-**1B** – *JSON validity* = share of reports that came back in the correct format. *Field accuracy*: exact match for `missing_info` and `frequency`; word-overlap F1 for `steps`, `what_happened` and `location` (wording differs, so exact match would be too strict). *Faithfulness* (did the LLM invent anything?) is checked by hand: every output is saved to `results/simplifier_<backend>.jsonl`.
+```powershell
+python -m stage1b_simplifier.evaluate --backend ollama `
+  --faithfulness-annotations results\faithfulness.jsonl
+```
 
-## 4. About the starter data — important
+Annotation example:
 
-`starter_reports.csv` and `simplifier_gold.jsonl` were written by an AI to get you started. They are **for development only**: scores on them show the code works, not how good the model really is (the proposal says final numbers come from real reports only). With 150 short examples, expect noisy scores — one example changes a test score by ~4%.
+```json
+{"report":"The game has problems","faithfulness":"supported"}
+```
 
-Labeling rules used in the starter set:
-- **valid_bug** – says what went wrong, with enough context to look for it ("music cuts out in the main menu after 10 seconds")
-- **missing_info** – describes a problem but is too vague to act on ("the game has problems", "audio problem")
-- **spam** – anything that is not a bug report: ads, gibberish, opinions, praise, questions, feature requests
+## Data limitations and known risks
 
-**To use your own pilot set:** make a CSV with `text,label` columns using the same three labels, then
-`python -m stage1a_classifier.train --model transformer --data data/pilot_set.csv`.
-For 1B, add lines to `simplifier_gold.jsonl` in the same format.
+The repository currently contains only AI-authored starter reports and a small
+simplifier gold fixture; **there is no real pilot dataset in the repository**.
+No quality claim or real-pilot model comparison can be made from these
+fixtures. Supply adjudicated pilot labels and rewrite groups, run the command
+above, and report test results once after validation-based selection. Small or
+imbalanced group counts can make class-stratified partitions impossible and
+metrics unstable. Classifier scores are uncalibrated. Faithfulness is a human
+adjudication task. The prompt, selected backend, model identifier/revision,
+software versions, and manual adjudication procedure should accompany any
+reported results.
 
-## 5. Where to change things
-
-| I want to… | Edit |
-|---|---|
-| change the LLM / model name | `config.py` → `LLM_BACKEND`, `LLM_MODELS` |
-| change the transformer (e.g. `microsoft/deberta-v3-base`) | `config.py` → `TRANSFORMER_NAME` |
-| send more / fewer reports to review | `config.py` → `CONFIDENCE_THRESHOLD` |
-| change the LLM instructions | `stage1b_simplifier/prompts.py` |
-| add a JSON field | `stage1b_simplifier/schema.py` (+ gold file + `evaluate.py`) |
-| add another classifier | new class following `stage1a_classifier/base.py`, register it in `stage1a_classifier/__init__.py` |
+The recorded starter-fixture smoke run used 104/23/23 train/validation/test
+reports. Its held-out test Macro-F1 was 0.606 for TF-IDF/logistic regression
+and 0.870 for RoBERTa; both had 1.000 spam precision and a 47.8% review rate.
+These are reproducibility checks on AI-authored data, not evidence that the
+transformer is better on production reports.
