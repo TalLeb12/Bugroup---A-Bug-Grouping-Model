@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
-from duplicate_checker import report_to_text
+from report_utils import report_to_text
 
 DEFAULT_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 DEFAULT_THRESHOLD = 0.7

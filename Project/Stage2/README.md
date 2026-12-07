@@ -1,14 +1,9 @@
 
 # Stage 2: duplicate candidates
 
-Stage 2 provides two approaches for comparing structured reports:
-
-- `duplicate_checker.py`: a TF-IDF wording baseline.
-- `embedding_checker.py`: a pretrained Sentence-Transformers model that
-  compares report meaning using local embeddings.
-
-Neither approach proves two reports share a root cause. Treat matches as
-candidates for review.
+Stage 2 compares structured reports with a pretrained Sentence-Transformers
+model using local embeddings. Similarity does not prove two reports share a
+root cause, so treat matches as candidates for review.
 
 ## Install Stage 2 dependencies
 
@@ -45,13 +40,13 @@ Example report:
 From `Project/Stage2`:
 
 ```powershell
-python duplicate_checker.py --new new_report.json --collection reports.json
+python embedding_checker.py --new new_report.json --collection reports.json
 ```
 
 There is also a balanced, synthetic example set:
 
 ```powershell
-python duplicate_checker.py --new examples\new_report.json --collection examples\reports.json
+python embedding_checker.py --new examples\new_report.json --collection examples\reports.json
 ```
 
 In that set, collection indexes `0` and `1` are intended near-duplicates;
@@ -95,15 +90,10 @@ share either the symptom or context, but not both. All current rows are marked
 and regression checks, but they are not real-world validation and cannot
 establish reliable performance on incoming reports.
 
-The TF-IDF output lists collection indexes whose whole-report cosine
-similarity meets the threshold. A candidate must also have at least two
-non-common words in its `what_happened` field, and at least 60% of the distinct
-words in that field must overlap. The embedding checker instead ranks by
-cosine similarity of the complete structured report text.
-
-Both thresholds are starting points, not proven values. They should be
-checked using examples labeled as duplicates and non-duplicates. Use
-`--threshold` to change the cutoff.
+The checker ranks by cosine similarity of the complete structured report text.
+The threshold is a starting point, not a proven value. It should be checked
+using examples labeled as duplicates and non-duplicates. Use `--threshold` to
+change the cutoff.
 
 Use `examples/labeled_pairs.jsonl` to evaluate embedding threshold changes
 against the agreed definition. Treat its scores as development-set results,
