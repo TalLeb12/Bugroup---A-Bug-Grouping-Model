@@ -1,5 +1,6 @@
 """Find semantically similar structured bug reports with local embeddings."""
 import argparse
+import importlib
 import json
 from pathlib import Path
 
@@ -31,7 +32,9 @@ class EmbeddingDuplicateChecker:
         if self._texts:
             if self._model is None:
                 try:
-                    from sentence_transformers import SentenceTransformer
+                    SentenceTransformer = importlib.import_module(
+                        "sentence_transformers"
+                    ).SentenceTransformer
                 except ImportError as error:
                     raise RuntimeError(
                         "Embedding support is not installed. Run "
