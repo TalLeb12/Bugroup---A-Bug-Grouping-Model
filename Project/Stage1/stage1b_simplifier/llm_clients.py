@@ -7,10 +7,27 @@ The simplifier never needs to know which provider it is talking to.
 To add a provider, write one more class with `complete` and register it below.
 """
 import os
+from pathlib import Path
 
 import requests
 
 import config
+
+
+def api_key(name: str) -> str:
+    """
+    An API key: from the environment if it is set there, otherwise from api_keys.env
+    in the Project folder (next to the stage folders).
+    """
+    if os.environ.get(name):
+        return os.environ[name]
+    keys_file = Path(__file__).resolve().parents[2] / "api_keys.env"
+    if keys_file.exists():
+        for line in keys_file.read_text(encoding="utf-8").splitlines():
+            key, _, value = line.partition("=")
+            if key.strip() == name and value.strip().strip('"').strip("'"):
+                return value.strip().strip('"').strip("'")
+    raise RuntimeError(f"No {name}: paste it into {keys_file}")
 
 
 class OllamaClient:
@@ -37,11 +54,11 @@ class OllamaClient:
 
 
 class ClaudeClient:
-    """Anthropic API. Needs the ANTHROPIC_API_KEY environment variable."""
+    """Anthropic API. Needs ANTHROPIC_API_KEY (in api_keys.env or the environment)."""
 
     def __init__(self, model, json_schema=None):
         import anthropic  # imported here so it is only required if you use Claude
-        self.client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
+        self.client = anthropic.Anthropic(api_key=api_key("ANTHROPIC_API_KEY"))
         self.model = model
 
     def complete(self, system_prompt, messages):
@@ -56,11 +73,11 @@ class ClaudeClient:
 
 
 class OpenAIClient:
-    """OpenAI API. Needs the OPENAI_API_KEY environment variable."""
+    """OpenAI API. Needs OPENAI_API_KEY (in api_keys.env or the environment)."""
 
     def __init__(self, model, json_schema=None):
         import openai  # imported here so it is only required if you use OpenAI
-        self.client = openai.OpenAI(api_key=os.environ["OPENAI_API_KEY"])
+        self.client = openai.OpenAI(api_key=api_key("OPENAI_API_KEY"))
         self.model = model
 
     def complete(self, system_prompt, messages):

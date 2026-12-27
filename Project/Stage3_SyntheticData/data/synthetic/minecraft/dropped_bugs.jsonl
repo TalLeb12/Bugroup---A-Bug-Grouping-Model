@@ -1,0 +1,56 @@
+{"bug_id": "minecraft-B013", "title": "Hardcore Mode Freezes Game", "why": "near-identical to minecraft-B012 (similarity 0.88)"}
+{"bug_id": "minecraft-B014", "title": "Crashes During Heavy Chunk Loading", "why": "near-identical to minecraft-B011 (similarity 1.00)"}
+{"bug_id": "minecraft-B015", "title": "Crashes During Resource Pack Switching", "why": "near-identical to minecraft-B011 (similarity 1.00)"}
+{"bug_id": "minecraft-B030", "title": "Lava Flowing Incorrectly", "why": "near-identical to minecraft-B027 (similarity 1.00)"}
+{"bug_id": "minecraft-B035", "title": "Network Latency Causes Player Position Desynchronization in Realms", "why": "near-identical to minecraft-B034 (similarity 1.00)"}
+{"bug_id": "minecraft-B041", "title": "Mobs Get Stuck in Overworld Desert", "why": "near-identical to minecraft-B040 (similarity 0.95)"}
+{"bug_id": "minecraft-B042", "title": "Mobs Get Stuck in Nether Cave", "why": "near-identical to minecraft-B040 (similarity 0.96)"}
+{"bug_id": "minecraft-B043", "title": "Mobs Get Stuck in Multiplayer", "why": "near-identical to minecraft-B040 (similarity 0.94)"}
+{"bug_id": "minecraft-B044", "title": "Mobs Get Stuck in End", "why": "near-identical to minecraft-B040 (similarity 0.96)"}
+{"bug_id": "minecraft-B048", "title": "Spider Not Climbing Properly in Overworld", "why": "near-identical to minecraft-B046 (similarity 0.93)"}
+{"bug_id": "minecraft-B049", "title": "Zombie Not Pathfinding Correctly in Overworld", "why": "near-identical to minecraft-B047 (similarity 1.00)"}
+{"bug_id": "minecraft-B054", "title": "Crashes During Building in Hardcore", "why": "near-identical to minecraft-B052 (similarity 0.88)"}
+{"bug_id": "minecraft-B059", "title": "Crashes during combat", "why": "near-identical to minecraft-B056 (similarity 1.00)"}
+{"bug_id": "minecraft-B064", "title": "Creative Mode Chunk Load Crashes", "why": "near-identical to minecraft-B061 (similarity 0.89)"}
+{"bug_id": "minecraft-B068", "title": "Creative Mode Crashes During Frequent Chunk Saving", "why": "near-identical to minecraft-B066 (similarity 1.00)"}
+{"bug_id": "minecraft-B069", "title": "Creative Mode Crashes During Complex Structure Construction", "why": "near-identical to minecraft-B067 (similarity 1.00)"}
+{"bug_id": "minecraft-B077", "title": "Redstone Circuit Errors", "why": "near-identical to minecraft-B076 (similarity 1.00)"}
+{"bug_id": "minecraft-B078", "title": "Redstone Circuit Errors", "why": "near-identical to minecraft-B076 (similarity 1.00)"}
+{"bug_id": "minecraft-B079", "title": "Redstone Circuit Errors", "why": "near-identical to minecraft-B076 (similarity 0.93)"}
+{"bug_id": "minecraft-B083", "title": "Ender Dragon's AI Causes Softlocks in End City", "why": "near-identical to minecraft-B080 (similarity 1.00)"}
+{"bug_id": "minecraft-B084", "title": "Ender Dragon's AI Causes Softlocks in Multiplayer Realms", "why": "near-identical to minecraft-B082 (similarity 1.00)"}
+{"bug_id": "minecraft-B088", "title": "Ender Dragon Pathfinding Glitch", "why": "near-identical to minecraft-B086 (similarity 1.00)"}
+{"bug_id": "minecraft-B089", "title": "Ender Dragon Pathfinding Issues", "why": "near-identical to minecraft-B086 (similarity 1.00)"}
+{"bug_id": "minecraft-B092", "title": "Command Block Bug: Realms Crashing During Modded Worlds", "why": "near-identical to minecraft-B091 (similarity 0.89)"}
+{"bug_id": "minecraft-B097", "title": "Incorrect command execution in Realms leads to server crashes and desynchronization", "why": "near-identical to minecraft-B096 (similarity 1.00)"}
+{"bug_id": "minecraft-B098", "title": "Incorrect command execution in Realms leads to server crashes and desynchronization", "why": "near-identical to minecraft-B096 (similarity 1.00)"}
+{"bug_id": "minecraft-B103", "title": "Incorrect rendering of blocks in Creative mode", "why": "near-identical to minecraft-B101 (similarity 0.86)"}
+{"bug_id": "minecraft-B105", "title": "Incorrect rendering of blocks and entities in the Nether", "why": "near-identical to minecraft-B104 (similarity 1.00)"}
+{"bug_id": "minecraft-B107", "title": "Visual artifacts in the Overworld", "why": "near-identical to minecraft-B104 (similarity 1.00)"}
+{"bug_id": "minecraft-B113", "title": "Modded World Causes Desynchronization During Boss Fight", "why": "near-identical to minecraft-B112 (similarity 0.89)"}
+{"bug_id": "minecraft-B117", "title": "Crashes During Modded World Saving", "why": "near-identical to minecraft-B115 (similarity 1.00)"}
+{"bug_id": "minecraft-B118", "title": "Crashes During Modded World Saving", "why": "near-identical to minecraft-B115 (similarity 0.98)"}
+{"bug_id": "minecraft-B123", "title": "Music Causes Crashes in Nether", "why": "near-identical to minecraft-B120 (similarity 0.98)"}
+{"bug_id": "minecraft-B127", "title": "Calm music lags during exploration in the End", "why": "near-identical to minecraft-B124 (similarity 0.91)"}
+{"bug_id": "minecraft-B128", "title": "Calm music lags during Redstone experiments in the Nether", "why": "near-identical to minecraft-B126 (similarity 0.93)"}
+{"bug_id": "minecraft-B133", "title": "Inventory Crash During Creative Mode", "why": "near-identical to minecraft-B129 (similarity 0.98)"}
+{"bug_id": "minecraft-B143", "title": "incorrect behavior during boss fights", "why": "near-identical to minecraft-B141 (similarity 1.00)"}
+{"bug_id": "minecraft-B148", "title": "Desynchronization in Multiplayer", "why": "near-identical to minecraft-B147 (similarity 1.00)"}
+{"bug_id": "minecraft-B153", "title": "Incorrect Terrain in Nether", "why": "near-identical to minecraft-B151 (similarity 1.00)"}
+{"bug_id": "minecraft-B162", "title": "Smelting Error: Item Not Crafting", "why": "near-identical to minecraft-B160 (similarity 1.00)"}
+{"bug_id": "minecraft-B163", "title": "Crafting Error: Wrong Item Spawned", "why": "near-identical to minecraft-B159 (similarity 1.00)"}
+{"bug_id": "minecraft-B172", "title": "Chunk Saving and Command Block Execution Issues", "why": "near-identical to minecraft-B171 (similarity 0.97)"}
+{"bug_id": "minecraft-B173", "title": "Chunk Loading and Redstone Logic Issues", "why": "near-identical to minecraft-B171 (similarity 0.97)"}
+{"bug_id": "minecraft-B193", "title": "network-latency-and-redstone-logic-errors", "why": "near-identical to minecraft-B191 (similarity 1.00)"}
+{"bug_id": "minecraft-B206", "title": "Incorrect Mob Name", "why": "near-identical to minecraft-B204 (similarity 0.87)"}
+{"bug_id": "minecraft-B207", "title": "Incorrect Mob Name", "why": "near-identical to minecraft-B205 (similarity 0.89)"}
+{"bug_id": "minecraft-B011", "title": "Chunk Loading Freezes Game", "why": "cause does not fit, reports do not match: The reports describe a freeze during chunk loading, which aligns with the labeled root cause of memory management issues. However, the reports do not match the exact symptom of softlocking, and one report mentions the Nether, which is not the location given in the bug description."}
+{"bug_id": "minecraft-B040", "title": "Mobs Get Stuck in Overworld Forest", "why": "report leaks the cause: The reports describe the same issue of mobs (specifically horses) getting stuck, and the labeled root cause (AI pathfinding) fits the described symptoms."}
+{"bug_id": "minecraft-B061", "title": "Chunk Load Crashes in Creative Mode", "why": "cause does not fit, reports do not match: The reports describe crashes during world saving or loading in Creative Mode, which aligns with the labeled root cause minecraft-RC07. However, the reports mention building large structures and lag, which are not directly related to the root cause."}
+{"bug_id": "minecraft-B067", "title": "Creative Mode Crashes During Complex Structure Construction", "why": "reports do not match: The bug involves crashes during complex structure construction in Creative mode, which aligns with the labeled root cause of memory management issues. The reports describe similar symptoms, but some lack specific details."}
+{"bug_id": "minecraft-B122", "title": "Music Causes Desynchronization in Multiplayer", "why": "report leaks the cause: The bug involves desynchronization in multiplayer, which is related to network latency and resource management, aligning with the labeled root cause. The reports describe the same issue, but one report mentions music, which is not a technical cause."}
+{"bug_id": "minecraft-B142", "title": "softlock and ctd during Ender Dragon fight", "why": "reports do not match: The labeled root cause (minecraft-RC15) is relevant to the bug, but the reports do not fully match the described symptoms, and no report names a technical cause."}
+{"bug_id": "minecraft-B165", "title": "Crafting Lag During Multiple Complex Recipes", "why": "cause does not fit, reports do not match: The bug involves crafting lag during multiple complex recipes, which aligns with the labeled root cause of handling multiple complex crafting recipes simultaneously. The player report describes a similar issue, but mentions a black screen and a hard reset, which are not typical symptoms of the labeled root cause."}
+{"bug_id": "minecraft-B176", "title": "AI Pathfinding and Resource Management: Mobs Get Stuck in Creative Mode", "why": "report leaks the cause: The bug involves AI pathfinding issues and resource management problems, which align with the labeled root causes. The reports describe the same issue, but one report names a technical cause, which a player would not know."}
+{"bug_id": "minecraft-B202", "title": "Incorrect Mob Spawn", "why": "report leaks the cause: The bug is standalone and no root cause is labeled. The reports describe the same issue, but one report names a technical cause a player could not know."}
+{"bug_id": "minecraft-B212", "title": "Incorrect Sound Effect", "why": "report leaks the cause: The bug is about incorrect sound effects, which is not related to any of the listed root causes. The reports describe the same issue, but one of them names a technical cause, which a player would not know."}

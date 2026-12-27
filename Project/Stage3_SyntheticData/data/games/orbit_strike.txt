@@ -1,0 +1,7 @@
+Orbit Strike is an online multiplayer first-person shooter set on space stations. Matches are 6 vs 6 on eight maps, in four modes: Team Deathmatch, Capture the Core, Escort the Payload, and a ranked mode with skill-based matchmaking. Some maps have zero-gravity sections where players float and push off walls, and two maps have airlocks that open during the match and pull players into space.
+
+Players pick one of six classes, each with a main weapon, a sidearm, a grenade and one special ability (a jetpack, a deployable shield, a healing drone, a cloak, a turret, or a grappling hook). Weapons can be customized with scopes, barrels and skins earned through a battle pass. There is a store for skins and a premium currency.
+
+The game uses dedicated servers in several regions. Players can form parties of up to 6 with friends, use voice chat and text chat, and join a match in progress. Kill cams replay how you died. There is a scoreboard, end-of-match stats, a leaderboard, and daily and weekly challenges that give XP.
+
+It runs on PC (with an anti-cheat program), Xbox and PlayStation with crossplay and cross-progression through one account. Settings include field of view, mouse and controller sensitivity, aim assist for controllers, graphics quality and a frame-rate limit.

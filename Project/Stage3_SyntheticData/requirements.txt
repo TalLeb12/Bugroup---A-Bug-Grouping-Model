@@ -1,0 +1,6 @@
+# Stage 3 - synthetic data
+pydantic>=2
+scikit-learn   # near-identical filter (TF-IDF)
+requests       # talks to Ollama
+anthropic      # only needed for --generator / --checker claude
+openai         # only needed for --generator / --checker openai

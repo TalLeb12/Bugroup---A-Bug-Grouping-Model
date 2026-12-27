@@ -1,2 +1,15 @@
+# Stage 2A - embedder
+pandas
+numpy
 scikit-learn
-sentence-transformers
+joblib
+torch                  # install the CUDA build for your GPU, see README
+transformers
+sentence-transformers  # loads BGE-M3 / e5 and handles pooling
+
+# Stage 2B - matcher
+pydantic>=2
+requests       # talks to Ollama
+anthropic      # only needed for --backend claude
+openai         # only needed for --backend openai
+matplotlib     # charts in compare_models.py

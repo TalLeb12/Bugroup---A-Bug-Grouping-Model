@@ -1,5 +1,0 @@
-{
-  "what_happened": "Opening the map crashes the game",
-  "steps": ["Save the game", "Open the map"],
-  "location": "Map screen"
-}

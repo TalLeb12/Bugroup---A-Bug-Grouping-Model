@@ -1,0 +1,7 @@
+Pocket Garden is a relaxing 2D farming and life game for phones (Android and iOS) and Nintendo Switch. The player inherits a small farm next to a seaside village. Each in-game day lasts about 15 real minutes, and there are four seasons that change which crops grow.
+
+The player plants, waters and harvests crops, raises chickens, cows and bees, and fishes at the pier with a timing minigame. Crops can be sold at the market stall or used for cooking recipes in the farmhouse kitchen. The farmhouse and barn can be upgraded with materials. There is a mine with 50 floors where the player collects ore and gems.
+
+There are 20 villagers with daily schedules, gifts they like, friendship hearts and events. Festivals happen on set days each season (a flower dance, a fishing contest, a harvest fair). On phones the game shows optional ads for bonus seeds and has in-app purchases for cosmetic outfits.
+
+The game saves automatically when the player goes to sleep at the end of a day, and syncs the save to the cloud so it can continue on another device. It has touch controls on phones, button controls on Switch, push notifications when crops are ready, and works offline except for the cloud sync and the shop.

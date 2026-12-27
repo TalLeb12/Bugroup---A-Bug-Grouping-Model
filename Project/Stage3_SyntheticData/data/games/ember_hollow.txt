@@ -1,0 +1,7 @@
+Ember Hollow is a single-player 3D action RPG for PC and PlayStation 5. The player explores an open world with five regions: the Ashen Forest, the Sunken Swamp, the frozen Glacier Peaks, the desert city of Qadir, and the underground Ember Mines. The world streams in as you move, and there is a day/night cycle and dynamic weather (rain, snow, sandstorms).
+
+Combat is real-time with swords, bows and four schools of magic (fire, ice, lightning, earth). Enemies use different attack patterns and some bosses have several phases. Each region ends with a boss fight in a special arena, and the final boss is in the Ember Mines.
+
+The player has a horse that can be called anywhere outdoors and fast travel between unlocked shrines. There is a full inventory with weight limits, crafting at workbenches (weapons, potions, arrows), and shops where you buy and sell with gold. Quests are given through branching dialogue with NPCs, and choices change later quests.
+
+The game autosaves at shrines and when entering a new region, and has 10 manual save slots plus cloud saves through the platform. Cutscenes play between chapters and can be skipped. There are subtitles in 12 languages, full voice acting, and a dynamic music system that changes with combat. Settings include graphics presets, resolution, key rebinding and controller support.

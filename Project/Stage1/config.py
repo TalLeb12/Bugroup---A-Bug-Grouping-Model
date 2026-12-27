@@ -13,6 +13,9 @@ MODELS_DIR = PROJECT_DIR / "saved_models"
 LABELS = ["valid_bug", "spam", "missing_info"]
 
 CLASSIFIER_DATA = DATA_DIR / "starter_reports.csv"   # columns: text,label
+# The real-game dataset: 1,000 Minecraft: Java Edition reports (Mojira + Metacritic) with a fixed
+# split column. Built by tools/build_minecraft_dataset.py; train on it with --data.
+MINECRAFT_DATA = DATA_DIR / "minecraft" / "minecraft_reports.csv"
 
 # Train / validation / test split (proposal: 70 / 15 / 15)
 VAL_FRACTION = 0.15

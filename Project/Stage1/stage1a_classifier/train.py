@@ -5,6 +5,10 @@ Run from the project folder:
     python -m stage1a_classifier.train --model baseline
     python -m stage1a_classifier.train --model transformer
     python -m stage1a_classifier.train --model baseline --data data/our_pilot_set.csv
+
+Minecraft dataset (built by tools/build_minecraft_dataset.py, with its own fixed split):
+    python -m stage1a_classifier.train --model transformer --data data/minecraft/minecraft_reports.csv --save-as minecraft_transformer
+    python -m stage1a_classifier.train --model baseline --data data/minecraft/minecraft_reports.csv --save-as minecraft_baseline
 """
 import argparse
 
@@ -17,7 +21,9 @@ from .metrics import evaluate
 def main():
     parser = argparse.ArgumentParser(description="Train the Stage 1A validity classifier")
     parser.add_argument("--model", choices=["baseline", "transformer"], default="baseline")
-    parser.add_argument("--data", default=config.CLASSIFIER_DATA, help="CSV with text,label columns")
+    parser.add_argument("--data", default=config.CLASSIFIER_DATA, help="CSV with text,label columns "
+                        "(and optionally split: train / validation / test)")
+    parser.add_argument("--save-as", default=None, help="Folder name in saved_models/ (default: the model name)")
     args = parser.parse_args()
 
     # 1. Data
@@ -40,9 +46,11 @@ def main():
           f"{to_review:.0%} of validation reports would be sent to review")
 
     # 4. Save, so stage1_triage.py can use it
-    folder = config.MODELS_DIR / args.model
+    folder = config.MODELS_DIR / (args.save_as or args.model)
     save_classifier(classifier, folder)
     print(f"\nSaved to {folder}")
+    if args.save_as:
+        print(f"Use it:  python stage1_triage.py --classifier {folder} \"<report>\"")
 
 
 if __name__ == "__main__":

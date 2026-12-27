@@ -18,9 +18,17 @@ def load_reports(path=config.CLASSIFIER_DATA) -> pd.DataFrame:
 
 def split_reports(df: pd.DataFrame):
     """
-    Stratified split, so every class keeps the same share in each part.
     Returns (train_df, val_df, test_df).
+
+    If the CSV has a `split` column (train / validation / test), that split is used as it is,
+    so every model is trained and tested on exactly the same reports (the Minecraft dataset
+    has one). Otherwise: a stratified split, so every class keeps the same share in each part.
     """
+    if "split" in df.columns:
+        parts = [df[df["split"] == name].reset_index(drop=True) for name in ("train", "validation", "test")]
+        if min(len(p) for p in parts) == 0:
+            raise ValueError("The split column must have train, validation and test rows")
+        return tuple(parts)
     train_val, test = train_test_split(
         df,
         test_size=config.TEST_FRACTION,

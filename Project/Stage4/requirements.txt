@@ -1,0 +1,8 @@
+# Severity classifier
+pandas
+numpy
+scikit-learn
+joblib
+torch          # only for --model transformer; install the CUDA build, see the Stage 1 README
+transformers   # only for --model transformer
+matplotlib     # charts in compare_models.py

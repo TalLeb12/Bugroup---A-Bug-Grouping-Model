@@ -1,0 +1,288 @@
+[
+  {
+    "rc_id": "MC-RC01",
+    "name": "NBT Data Persistence Issue",
+    "system": "Items and Entities",
+    "description": "NBT data is not properly preserved when entities are created or modified through certain interactions.",
+    "affected_areas": [
+      "Entity creation and modification",
+      "Item interactions with entities"
+    ],
+    "typical_symptoms": [
+      "Entities lose custom names",
+      "NBT data is lost when items are used to place or modify entities",
+      "Items with NBT data lose that data when interacting with entities"
+    ],
+    "example_bugs": [
+      "Some entities lose their name when placed or broken",
+      "Saddles lose their NBT data when equipped on horses, zombie horses, skeleton horses, mules or donkeys via right-clicking"
+    ]
+  },
+  {
+    "rc_id": "MC-RC02",
+    "name": "Texture Alignment Issue",
+    "system": "Rendering",
+    "description": "Textures are not aligned properly due to pixel count discrepancies.",
+    "affected_areas": [
+      "Inventory",
+      "Item Models"
+    ],
+    "typical_symptoms": [
+      "Textures appear off-center",
+      "Sprites have incorrect alignment"
+    ],
+    "example_bugs": [
+      "End Crystal item is off center",
+      "Ender pearl and eye of ender sprites are offset due to having an odd number of pixels"
+    ]
+  },
+  {
+    "rc_id": "MC-RC03",
+    "name": "Command Feedback Inaccuracy",
+    "system": "Commands",
+    "description": "Feedback messages for commands do not accurately reflect the number of entities or items affected.",
+    "affected_areas": [
+      "Command execution",
+      "Player feedback"
+    ],
+    "typical_symptoms": [
+      "Incorrect number of players or items reported as affected",
+      "Feedback includes entities that were not affected"
+    ],
+    "example_bugs": [
+      "The success message of `/clear` reports that it affected more players than it did",
+      "Success messages for some commands include unaffected entities, unlike the command result"
+    ]
+  },
+  {
+    "rc_id": "MC-RC04",
+    "name": "Projectile Hitbox Interaction Timing",
+    "system": "Collision, Projectiles",
+    "description": "The timing of when hitboxes are checked for collisions with projectiles is inconsistent, leading to unexpected behavior.",
+    "affected_areas": [
+      "Mob behavior",
+      "Projectile interactions",
+      "Entity hitbox interactions"
+    ],
+    "typical_symptoms": [
+      "Breezes can be hit by some projectiles but not others",
+      "Projectiles spawn inside hitboxes and don't interact correctly",
+      "Entities can be hit by projectiles from close range when they shouldn't be",
+      "Withers and other entities can shoot through blocks from close range"
+    ],
+    "example_bugs": [
+      "Breezes can be hit by some projectiles",
+      "When projectiles spawn inside a hitbox, they don't hit the hitbox of the entity they are inside"
+    ]
+  },
+  {
+    "rc_id": "MC-RC05",
+    "name": "World border audio and entity interaction timing",
+    "system": "Mob behaviour",
+    "description": "The timing of audio and entity interaction events is not properly synchronized with world border checks.",
+    "affected_areas": [
+      "Warden mob behaviour",
+      "World border mechanics"
+    ],
+    "typical_symptoms": [
+      "Wardens reacting to entities outside the world border",
+      "Wardens hearing entities outside the world border"
+    ],
+    "example_bugs": [
+      "Wardens can get angry at mobs outside world border",
+      "Wardens can hear mobs beyond the world border"
+    ]
+  },
+  {
+    "rc_id": "MC-RC06",
+    "name": "Subtitle Capitalization and Text Handling",
+    "system": "Text and Subtitles",
+    "description": "The game improperly handles capitalization and text for certain subtitles and sounds.",
+    "affected_areas": [
+      "Subtitles",
+      "Sound Effects"
+    ],
+    "typical_symptoms": [
+      "Incorrect capitalization in subtitles",
+      "Incorrect sound effects displayed as subtitles"
+    ],
+    "example_bugs": [
+      "Leash knot subtitles are not properly capitalized",
+      "Falling on a honey block plays the honey block sliding sound"
+    ]
+  },
+  {
+    "rc_id": "MC-RC07",
+    "name": "Chunk Loading Timing Issue",
+    "system": "World Generation",
+    "description": "The timing and conditions under which chunks are loaded are inconsistent, leading to issues when the `spectatorsGenerateChunks` gamerule is set to false.",
+    "affected_areas": [
+      "Spectator Mode",
+      "Chunk Edge Loading"
+    ],
+    "typical_symptoms": [
+      "Players unable to load chunks",
+      "Screen turning white",
+      "Server slowdown",
+      "Chunk loading delays"
+    ],
+    "example_bugs": [
+      "When `spectators_generate_chunks` is set to false, spectators cannot load already-generated chunks",
+      "Gamerule spectatorsGenerateChunks being false prevents chunks from being loaded"
+    ]
+  },
+  {
+    "rc_id": "MC-RC08",
+    "name": "Lily Pad Placement Validation Timing",
+    "system": "Items, Player Interaction",
+    "description": "The validation for placing lily pads is not properly synchronized with the player's interaction timing, leading to inconsistent behavior.",
+    "affected_areas": [
+      "Lily Pad Placement",
+      "Player Interaction with Off-Hand Items"
+    ],
+    "typical_symptoms": [
+      "Unable to place lily pads when aiming at valid water blocks",
+      "Lily pads can be placed using the off-hand item when the main hand cannot be placed",
+      "Inconsistent placement behavior of lily pads"
+    ],
+    "example_bugs": [
+      "Lily pads and frogspawn cannot be placed when not aiming at water",
+      "You can use the item in your off hand if the lily pad in your main hand cannot be placed"
+    ]
+  },
+  {
+    "rc_id": "MC-RC09",
+    "name": "Redstone Component Tile Entity Overhead",
+    "system": "Redstone",
+    "description": "Redstone components unnecessarily use tile entities for operations that do not require them, leading to performance issues.",
+    "affected_areas": [
+      "Comparators",
+      "Pistons"
+    ],
+    "typical_symptoms": [
+      "Performance degradation",
+      "Increased lag"
+    ],
+    "example_bugs": [
+      "Comparators might not need to have tile entities",
+      "Piston bases have tile entities when extending/retracting despite not needing them"
+    ]
+  },
+  {
+    "rc_id": "MC-RC10",
+    "name": "Fossil generation timing and placement",
+    "system": "World generation",
+    "description": "The timing and placement of fossil generation are not properly synchronized with the world structures, leading to overlaps and duplications.",
+    "affected_areas": [
+      "Soul Sand Valley biome",
+      "Nether Fortresses",
+      "Bastion Remnants"
+    ],
+    "typical_symptoms": [
+      "Fossils spawning inside structures",
+      "Duplicated or stacked fossils"
+    ],
+    "example_bugs": [
+      "Fossils in the nether can spawn inside of nether fortresses and bastion remnants",
+      "Soul sand valley fossils generate duplicated / stacked"
+    ]
+  },
+  {
+    "rc_id": "MC-RC11",
+    "name": "World seed inconsistency in decorators",
+    "system": "World generation",
+    "description": "The world seed is not consistently affecting the placement of certain world features and decorators.",
+    "affected_areas": [
+      "Lush Caves decorator",
+      "Other world decorators"
+    ],
+    "typical_symptoms": [
+      "Different world layouts with the same seed",
+      "Inconsistent placement of world features",
+      "Reproducible differences in world generation"
+    ],
+    "example_bugs": [
+      "Lush Cave decorator is different each time ignoring the world seed",
+      "Decorators are independent of world seed"
+    ]
+  },
+  {
+    "rc_id": "MC-RC12",
+    "name": "Jukebox audio synchronization issue",
+    "system": "Audio",
+    "description": "The jukebox's audio playback is not properly synchronized with its block state, leading to audio continuing after the disc is removed or stopping unexpectedly when re-entering the world or switching dimensions.",
+    "affected_areas": [
+      "Jukebox block",
+      "Music disc insertion and removal",
+      "World transition"
+    ],
+    "typical_symptoms": [
+      "Music continues playing after disc is removed",
+      "Music stops unexpectedly on world transition",
+      "Particles appear but no sound is heard"
+    ],
+    "example_bugs": [
+      "Music disc sometimes continues playing after being taken out of the jukebox; audio can overlap",
+      "Jukebox playing music without music after re-enter the world or switch dimension"
+    ]
+  },
+  {
+    "rc_id": "MC-RC13",
+    "name": "Ender Dragon Death Animation Rendering Issues",
+    "system": "Rendering",
+    "description": "The ender dragon death animation is incorrectly rendered, causing it to appear behind blocks and be incorrectly assumed to be solid instead of translucent.",
+    "affected_areas": [
+      "Ender Dragon death animation",
+      "Rendering engine"
+    ],
+    "typical_symptoms": [
+      "Death animation appears behind blocks",
+      "Incorrectly assumed to be solid instead of translucent"
+    ],
+    "example_bugs": [
+      "Ender Dragon death animation is broken since 20w22a (and broken again in 20w45a)",
+      "The ender dragon death animation is rendered behind blocks when using \"Fabulous!\" graphic settings"
+    ]
+  },
+  {
+    "rc_id": "MC-RC14",
+    "name": "Structure Block Placement Timing",
+    "system": "World generation",
+    "description": "The timing of block placement during structure generation is inconsistent, leading to incorrect block types and states.",
+    "affected_areas": [
+      "Snowy villages",
+      "Desert villages",
+      "Taiga fisher cottages"
+    ],
+    "typical_symptoms": [
+      "Incorrect block types replacing natural blocks",
+      "Incorrect door states (open/closed)"
+    ],
+    "example_bugs": [
+      "Ores, stones and dirt can replace diorite/granite in snowy/desert village houses",
+      "Open door in taiga_fisher_cottage_1"
+    ]
+  },
+  {
+    "rc_id": "MC-RC15",
+    "name": "Model and Texture Rotation Mismatch",
+    "system": "Rendering",
+    "description": "The 3D models and textures of certain blocks and items are not correctly rotated when viewed in the player's hand or inventory compared to their orientation when placed or held.",
+    "affected_areas": [
+      "Blocks in hand",
+      "Blocks placed in the world",
+      "Items in the player's inventory",
+      "Mobs and their heads/skulls in the player's hand"
+    ],
+    "typical_symptoms": [
+      "Blocks appear to be rotated incorrectly in the hand compared to when placed",
+      "Mobs and their heads/skulls appear awkwardly positioned in the hand",
+      "Difficulty in placing blocks due to incorrect orientation",
+      "Mobs and their heads/skulls are barely recognizable in the player's hand"
+    ],
+    "example_bugs": [
+      "The rotation of some blocks in hand/GUI does not match rotation when placed",
+      "Mob heads/skulls (except dragon head) are barely recognizable as such when held (held awkwardly in first person view)"
+    ]
+  }
+]

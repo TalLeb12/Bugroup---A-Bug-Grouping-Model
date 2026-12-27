@@ -1,0 +1,27 @@
+# Keys: never in Git. Copy api_keys.env.example to api_keys.env and fill it in.
+api_keys.env
+.env
+
+# Trained models: too big for Git, everyone trains their own (see SETUP.md)
+saved_models/
+
+# Outputs and caches made when you run things
+results/
+results_expected/
+test_dataset/runs/
+cache/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Editors and systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*

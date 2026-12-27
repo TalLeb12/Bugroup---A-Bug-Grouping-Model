@@ -1,0 +1,187 @@
+[
+  {
+    "id": "ember_hollow-RC01",
+    "game": "ember_hollow",
+    "name": "Dynamic weather and terrain streaming issues",
+    "system": "World and environment",
+    "description": "Weather effects and terrain streaming are not well optimized, causing lag and graphical glitches as the player moves through the world.",
+    "affected_areas": [
+      "Ashen Forest",
+      "Sunken Swamp",
+      "Glacier Peaks",
+      "Qadir",
+      "Ember Mines"
+    ],
+    "typical_symptoms": [
+      "Freezing lag when entering cold areas",
+      "Weather effects disappearing or flickering",
+      "Terrain disappearing or artifacts appearing",
+      "Uneven load times as you move between regions"
+    ]
+  },
+  {
+    "id": "ember_hollow-RC02",
+    "game": "ember_hollow",
+    "name": "Physics engine issues with large environments",
+    "system": "Physics",
+    "description": "The physics engine struggles with large and complex environments, leading to occasional physics bugs such as objects passing through each other or characters behaving unpredictably.",
+    "affected_areas": [
+      "Ashen Forest",
+      "Sunken Swamp",
+      "Glacier Peaks",
+      "Qadir",
+      "Ember Mines"
+    ],
+    "typical_symptoms": [
+      "Characters or objects passing through walls and floors",
+      "Jumping or falling through the ground",
+      "Uneven ground causing characters to fall or get stuck",
+      "Physics-based puzzles not working as intended"
+    ]
+  },
+  {
+    "id": "ember_hollow-RC03",
+    "game": "ember_hollow",
+    "name": "Save system handling dynamic content poorly",
+    "system": "Save/load",
+    "description": "The save system is not robust enough to handle the dynamic content and frequent transitions between regions, leading to corruption or loss of progress.",
+    "affected_areas": [
+      "Throughout the world",
+      "Encountering bosses",
+      "Using the horse or fast travel"
+    ],
+    "typical_symptoms": [
+      "Save slots becoming corrupted or unusable",
+      "Random game crashes after loading from a save",
+      "Progress being lost or restored incorrectly",
+      "Issues with autosaves, especially during major events"
+    ]
+  },
+  {
+    "id": "ember_hollow-RC04",
+    "game": "ember_hollow",
+    "name": "Voice acting and audio streaming conflicts",
+    "system": "Audio",
+    "description": "Voice acting and audio streaming are not optimized, leading to audio clipping, static, or voice acting cutting out during gameplay.",
+    "affected_areas": [
+      "Combat and boss fights",
+      "Cutscenes and dialogue",
+      "Exploring outdoor areas"
+    ],
+    "typical_symptoms": [
+      "Voice acting pausing or cutting out during combat",
+      "Audio clipping or static in dialogue",
+      "Uneven audio quality in outdoor areas",
+      "Voice acting issues during cutscenes"
+    ]
+  },
+  {
+    "id": "ember_hollow-RC05",
+    "game": "ember_hollow",
+    "name": "Inventory and crafting system memory leaks",
+    "system": "Memory management",
+    "description": "The inventory and crafting systems are memory-intensive and prone to leaks, causing performance issues, lag, and crashes, especially during long sessions.",
+    "affected_areas": [
+      "Inventory management",
+      "Crafting and workbenches",
+      "Using items and equipment"
+    ],
+    "typical_symptoms": [
+      "Game crashing or lagging during extended use of crafting",
+      "Items or crafting recipes disappearing or becoming corrupted",
+      "Inventory space becoming limited prematurely",
+      "System slowdowns and crashes during complex crafting sessions"
+    ]
+  },
+  {
+    "id": "ember_hollow-RC06",
+    "game": "ember_hollow",
+    "name": "Network issues with cloud save support",
+    "system": "Networking",
+    "description": "Network issues with cloud save support lead to frequent sync errors, saving failures, and inconsistent save data across different platforms.",
+    "affected_areas": [
+      "Cross-platform play",
+      "Using cloud saves",
+      "Saving during major events"
+    ],
+    "typical_symptoms": [
+      "Save data becoming corrupted or missing",
+      "Sync errors causing progress loss",
+      "Inconsistent save states between devices",
+      "Issues with autosaving and manual save slots"
+    ]
+  },
+  {
+    "id": "ember_hollow-RC07",
+    "game": "ember_hollow",
+    "name": "Dynamic music system performance issues",
+    "system": "Audio",
+    "description": "The dynamic music system is not well-optimized, leading to audio stuttering, music cuts out, or unexpected changes in the music during gameplay.",
+    "affected_areas": [
+      "Combat and boss fights",
+      "Exploring large areas",
+      "Using the horse or fast travel"
+    ],
+    "typical_symptoms": [
+      "Audio stuttering or cutting out during combat",
+      "Music changing abruptly when moving between areas",
+      "Music not playing as expected during transitions",
+      "Uneven music volume and quality in outdoor areas"
+    ]
+  },
+  {
+    "id": "ember_hollow-RC08",
+    "game": "ember_hollow",
+    "name": "Input lag and responsiveness issues",
+    "system": "Input",
+    "description": "Input lag and responsiveness issues are common, especially during quick combat and fast-paced movement, leading to player frustration.",
+    "affected_areas": [
+      "Combat and boss fights",
+      "Horse riding and fast travel",
+      "Using magic and abilities"
+    ],
+    "typical_symptoms": [
+      "Input lag causing missed attacks or movements",
+      "Characters or magic not responding as expected",
+      "Horse control issues during fast travel",
+      "Difficulty performing complex actions in combat"
+    ]
+  },
+  {
+    "id": "ember_hollow-RC09",
+    "game": "ember_hollow",
+    "name": "Boss fight arena design flaws",
+    "system": "Game design",
+    "description": "The design of the boss arenas is flawed, leading to players finding unexpected ways to bypass or exploit the boss mechanics, reducing the challenge.",
+    "affected_areas": [
+      "Boss fights in each region",
+      "Final boss fight in Ember Mines"
+    ],
+    "typical_symptoms": [
+      "Players finding and exploiting bugs or shortcuts",
+      "Bosses becoming too easy or too hard",
+      "Boss battles being unfairly balanced",
+      "Players bypassing intended challenges"
+    ]
+  },
+  {
+    "id": "ember_hollow-RC10",
+    "game": "ember_hollow",
+    "name": "Graphics performance with complex scenes",
+    "system": "Graphics",
+    "description": "Graphics performance is an issue in complex scenes, leading to frame rate drops and visual artifacts, especially in regions with detailed environments.",
+    "affected_areas": [
+      "Ashen Forest",
+      "Sunken Swamp",
+      "Glacier Peaks",
+      "Qadir",
+      "Ember Mines"
+    ],
+    "typical_symptoms": [
+      "Frame rate drops in dense areas",
+      "Visual artifacts such as pop-ins and pop-outs",
+      "Detailed scenes causing performance issues",
+      "Inconsistent graphics quality in complex environments"
+    ]
+  }
+]

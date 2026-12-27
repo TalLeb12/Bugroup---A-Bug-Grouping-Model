@@ -1,0 +1,82 @@
+bug,title,reports_in_test,mojira_duplicates,mojang_priority,severity,votes,category,root_cause,urgency_rank
+MC-173199,Fossils in the nether cause caves / floating islands to generate and can break through the nether roof,1,0,Very Important,very_high,0,World generation,MC-RC10,1
+MC-248926,"Setting ""spectatorsGenerateChunks"" to false and relogging freezes the game on the Loading Terrain screen",1,0,Very Important,very_high,0,Chunk loading; Crash,MC-RC07,2
+MC-275437,Fast moving entities freeze the server which causes watchdog crash,1,0,Very Important,very_high,0,Collision; Crash; Entities,,3
+MC-296773,Taken screenshots are rendered as a black image on Intel graphics of Gen7 and Gen7.5 architecture,4,5,Important,high,18,Rendering,,4
+MC-307012,"When a scoreboard objective is set to the `below_name` display mode, all named entities with no score display it with a score of 0",2,1,Important,high,10,Commands,,5
+MC-259812,"Block and item displays, beds, clouds, signs, shulker boxes, and semi-transparent blocks and entities don't render behind text displays",2,1,Important,high,7,Rendering,,6
+MC-304551,Players cannot interact with entities while using a spear at close range,1,6,Important,high,7,Items,,7
+MC-12363,Lava / water / powder snow bucket desync when using it while rapidly turning,1,0,Important,high,0,Block states; Networking,MC-RC04,8
+MC-124177,Teleporting to another dimension loses some client states,1,0,Important,high,0,Player,,9
+MC-173032,Fossils can overwrite the stronghold end portal,1,0,Important,high,0,Structures; World generation,MC-RC10,10
+MC-257386,Inventory menu has broken textures with Programmer Art enabled,1,0,Important,high,0,Resource Packs; UI,,11
+MC-269601,Mace smash attack does not knock back other players when they are not the attacked entity,1,0,Important,high,0,Combat; Networking; Player,,12
+MC-306596,Several structure pieces of savanna villages do not generate,4,6,Important,high,0,Structures; Village system; World generation,,13
+MC-214546,Projectiles (including arrows) sometimes pass through entities without hitting them,1,0,Normal,medium,13,Projectiles,MC-RC04,14
+MC-266463,The interior north and south faces of spawners and trial spawners are culled incorrectly,1,0,Normal,medium,9,Textures and models,,15
+MC-262182,Certain mobs with passengers are no longer able to attack,1,0,Normal,medium,7,Mob behaviour,,16
+MC-274183,"Biome ambient loop sounds stop playing until you rejoin, relaunch, or enter another biome after reloading resource pack assets",2,1,Normal,medium,7,Sound,,17
+MC-176559,Breaking process resets when a pickaxe enchanted with Mending mends by XP / Mending slows down breaking blocks again,3,2,Normal,medium,6,Items; Player,,18
+MC-256019,Mobs on teams can be hit by projectiles whose owner is a teammate when friendly fire is false,1,0,Normal,medium,4,Commands,,19
+MC-100302,Comparators don't give output of blocked chest,1,1,Normal,medium,3,Redstone,,20
+MC-170897,Nether fossils can generate floating if a cave carver removes the ground beneath them,1,0,Normal,medium,2,Structures,MC-RC10,21
+MC-254646,End gateway can teleport entities in bedrock,1,0,Normal,medium,1,Entities,,22
+MC-257320,Can't join IPv6-only servers that have 'prevent-proxy-connections=true' set,1,1,Normal,medium,1,Networking,,23
+MC-272769,Attribute modifiers with the same ID are incorrectly removed when one of the items is unequipped,2,1,Normal,medium,1,Commands; Items,,24
+MC-126244,"'/locate', explorer maps, and treasure maps can cause extreme TPS lag, even leading to a complete server freeze if structure generation is turned off",1,0,Normal,medium,0,Commands; Performance; Structures; Trading,,25
+MC-148993,"While spectating a player or mob, chunks cannot be loaded",1,0,Normal,medium,0,Chunk loading,MC-RC07,26
+MC-171553,Basalt can generate inside Nether fortresses,1,0,Normal,medium,0,Structures; World generation,MC-RC10,27
+MC-183446,Endermen still avoid projectiles when riding minecarts or boats,1,0,Normal,medium,0,Minecart; Mob behaviour,MC-RC04,28
+MC-195351,Comparator in compare mode can schedule unneeded tileticks,1,0,Normal,medium,0,Performance; Redstone,MC-RC09,29
+MC-1981,All arrow types lose their name/NBT data when shot and picked up,1,0,Normal,medium,0,Entities; Items,MC-RC01,30
+MC-267371,Shulkers hitbox doesn't scale with generic.scale,1,0,Normal,medium,0,Commands,,31
+MC-279312,Closed captions for generic falling and armor stand falling sounds are identical but are shown separately,2,1,Normal,medium,0,Accessibility; Sound,,32
+MC-313758,The game crashes when placing features that contain themselves,2,1,Normal,medium,0,Crash; Data Packs,,33
+MC-157590,"Map shows ""unknown map"" when not in the player's inventory after every relog.",1,4,Low,low,5,Maps; UI,,34
+MC-957,Powered rails do not update when additional power sources are added or removed,2,1,Low,low,4,Block states; Minecart; Redstone,,35
+MC-141942,"Rebound ""pick block"" doesn't work in Creative inventory",1,0,Low,low,3,UI,,36
+MC-123619,"When placing a bed or door, it does not check whether there is a mob or player in the second block",1,1,Low,low,1,Block states; Hitboxes,,37
+MC-252697,"Frog can use its tongue to hurt the entity behind it when it's on a boat, boat with chest, bamboo raft or bamboo raft with chest",1,0,Low,low,1,Mob behaviour,MC-RC04,38
+MC-252706,"Ravager can ram with their head and roar to attack the enemy behind when it's on boats, boats with chest, bamboo raft or bamboo raft with chest",1,0,Low,low,1,Mob behaviour,MC-RC04,39
+MC-264700,Camels and camel husks sometimes still perform their own AI (e.g. idle and follow) when ridden by non-player passengers,1,0,Low,low,1,Commands; Mob behaviour,,40
+MC-306369,/gamemode produces no output when failing,2,1,Low,low,1,Commands,,41
+MC-91007,Some items lose their name/data tags when used in the world,2,1,Low,low,1,Items,MC-RC01,42
+MC-123068,The number of advancements said to be revoked from the player is incorrect,1,0,Low,low,0,Advancements; Commands,MC-RC03,43
+MC-163254,"Block entities, transparent blocks, water, and clouds always render in front of lightning",1,0,Low,low,0,Rendering,,44
+MC-164010,"All mob heads have tile entities, despite only player, dragon and piglin heads needing them",1,0,Low,low,0,Performance,MC-RC09,45
+MC-167342,Structure block outline renders behind clouds and translucent blocks,1,0,Low,low,0,Debug; Rendering,,46
+MC-167787,"The ""Sticky Situation"" advancement can be granted to players under circumstances that don't require them to break their fall",1,0,Low,low,0,Advancements,MC-RC06,47
+MC-169697,Potted fern particles are discoloured,1,0,Low,low,0,Particles; Rendering,,48
+MC-179851,Attribute generic.movement_speed does not work in /attribute,1,0,Low,low,0,Commands,,49
+MC-21024,"Entity shadows not showing on transparent blocks (slabs, stairs, cauldron, hopper), but showing on block below",4,3,Low,low,0,Rendering; Textures and models,,50
+MC-221441,Amethyst crystals aren't placed in other valid spaces when targeting invalid areas of placement,1,0,Low,low,0,Items,MC-RC08,51
+MC-226518,Lily pads and frogspawn can be placed when targeting blocks they cannot be placed against,1,0,Low,low,0,Items,MC-RC08,52
+MC-236117,Music disc texture isn't centered properly,1,0,Low,low,0,Textures and models,MC-RC02,53
+MC-249408,Boats with Chests lose their name when placed,1,0,Low,low,0,Entities,MC-RC01,54
+MC-249842,Allays attempt to pathfind to items that are outside of the world border,1,0,Low,low,0,Mob behaviour,MC-RC05,55
+MC-249843,Frogs attempt to pathfind to entities that are outside of the world border,1,0,Low,low,0,Mob behaviour,MC-RC05,56
+MC-258360,Horse armor loses its NBT data when equipped on horses via right-clicking,1,0,Low,low,0,Items,MC-RC01,57
+MC-261856,Mounting entities while holding spawn eggs doesn't play the hand animation,1,0,Low,low,0,Player Animation,,58
+MC-266437,Wind charge subtitles are improperly capitalized,1,0,Low,low,0,Text,MC-RC06,59
+MC-272911,Music disc textures are not centered properly in the hotbar and inventory,2,1,Low,low,0,Textures and models; UI,MC-RC02,60
+MC-308009,The success message of `/scoreboard players enable` reports that it affected more players than it did,1,0,Low,low,0,Commands,MC-RC03,61
+MC-308011,The success message of `/recipe` reports that it affected more players than it did,1,0,Low,low,0,Commands,MC-RC03,62
+MC-51813,The effect amplifier for potions grants effects with an additional level,1,1,Low,low,0,Commands,,63
+MC-307946,Zombie horses can now spawn naturally in Peaceful difficulty,4,10,,,5,Mob spawning,,
+MC-301817,Non-skull items with any skull 'item_model' and head slot 'equipable' do not render correctly on the player,3,2,,,2,,,
+MC-309623,Armor trims can no longer be animated,2,1,,,2,,,
+MC-163071,Turtle limbs flail wildly after turtle is damaged,2,1,,,1,Mob behaviour; Textures and models,,
+MC-186068,Basalt pillars can again spawn inside of and replacing parts of nether fortresses,2,1,,,1,World generation,MC-RC10,
+MC-236884,"In single biome worlds, the terrain doesn't always match the biome (oceans can generate in plains and vice-versa)",4,3,,,1,World generation,,
+MC-307691,"The death report that the player was skewered by a falling sulfur spike was displayed as ""skewered by a falling stalactite""",2,1,,,1,,,
+MC-1127,"Walking on blocks less than 1 block tall placed on ice, slime blocks or honey blocks acts like walking on ice, slime block or honey blocks directly",4,4,,,0,Block states; Hitboxes; Player,,
+MC-125758,"Bubble column does not affect egg, snowball, ender pearl, splash potion, lingering potion, fireball and shulker bullet",1,0,,,0,Block states; Collision; Parity; Projectiles,MC-RC04,
+MC-137588,Spider attack does not appear to damage shield durability,2,1,,,0,Mob behaviour,,
+MC-203373,Shulker bullet subtitles are not capitalized correctly,1,0,,,0,Text,MC-RC06,
+MC-206779,"The ""Sliding down a honey block"" closed caption is improperly capitalized",1,0,,,0,Text,MC-RC06,
+MC-249279,Lily pads are offset due to having an odd center,1,0,,,0,Textures and models,MC-RC02,
+MC-249689,Painting item sprite is odd and appears off-center as a result,1,0,,,0,Textures and models,MC-RC02,
+MC-267259,"As of 1.20.3, it is now impossible to delete an entity's name.",1,0,,,0,Commands; Entities,MC-RC01,
+MC-269740,Item frames and paintings lose components when placed then broken in the world,1,0,,,0,Commands; Entities; Items,MC-RC01,
+MC-5726,Sticky pistons do not retract a block which they have pushed when given a short pulse,2,1,,,0,,,
+MC-579,"Entities (paintings,item frames, minecarts) are breakable in adventure mode",2,1,,,0,,,

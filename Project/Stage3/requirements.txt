@@ -1,0 +1,12 @@
+# Embeddings + clustering baseline
+numpy
+scikit-learn
+joblib
+torch                  # install the CUDA build for your GPU, see the Stage 1 README
+sentence-transformers  # BGE-M3 (not needed with --embedder tfidf)
+
+# LLM
+pydantic>=2
+requests       # talks to Ollama
+anthropic      # only needed for --backend claude
+openai         # only needed for --backend openai

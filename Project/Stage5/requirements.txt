@@ -1,0 +1,5 @@
+# Urgency formula + calibration
+pandas
+scipy          # Spearman's rank correlation
+scikit-learn   # stratified split for the Mozilla test
+matplotlib     # chart for the Mozilla test

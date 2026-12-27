@@ -1,0 +1,181 @@
+text,severity
+"Game crashes to desktop every time I launch it, can't play at all",very_high
+My 60 hour save file is corrupted and won't load anymore,very_high
+"After the patch all my save slots are empty, everything is gone",very_high
+"Crash to desktop as soon as I load into the first level, every single time",very_high
+"Cloud sync overwrote my save with a blank one, lost all progress",very_high
+"The main story quest can't be finished, the door never opens and there is no other way forward",very_high
+"Game freezes completely on the loading screen after the intro, I can't get past it",very_high
+I was charged twice for the season pass and only got it once,very_high
+"Black screen on startup since the update, the game never shows the menu",very_high
+"Autosave saved me inside a wall with no way out, every load puts me back there",very_high
+"Crash during the final boss every time, impossible to finish the game",very_high
+"Bought gems in the shop, money taken but no gems arrived",very_high
+Game deletes my character when I log out,very_high
+After dying in chapter 3 the game softlocks and every save is after that point,very_high
+PC freezes completely and I have to hard reset when I start a match,very_high
+"The tutorial won't let me continue, the NPC never appears so the game can't progress",very_high
+All my inventory items disappeared after the server restart,very_high
+Crash on launch on every PS5 since today's update,very_high
+"Save corrupts if the game autosaves during a cutscene, lost 30 hours",very_high
+"Can't create a character, the confirm button crashes the game so I can't play",very_high
+Game crashes every 2 minutes in every mode,very_high
+The new update wiped my account level and all unlocks,very_high
+Loading any save crashes to desktop,very_high
+Elevator in mission 4 never arrives and it's the only way to continue the campaign,very_high
+"Game won't install, stuck at 99% and then deletes itself",very_high
+Every online match crashes for everyone in the lobby when it starts,very_high
+"The final chapter can't be started, the button is greyed out after the last quest",very_high
+My purchased DLC disappeared and the store says I don't own it,very_high
+"Game freezes the whole console on the world map, have to unplug it",very_high
+Saving the game corrupts the profile so it can't be loaded again,very_high
+"Crash after the logo on Steam Deck, unplayable",very_high
+Quest item vanished from inventory so the main quest can't be completed,very_high
+"Hard lock when entering the second region, every time, no workaround",very_high
+Progress resets to the start of the game each time I close it,very_high
+"Game crashes when I open the map, and you need the map to travel anywhere",very_high
+The anti-cheat bans legit players right after login,very_high
+Ranked mode crashes the game during matchmaking every time,very_high
+Lost my whole farm after the cloud save conflict,very_high
+"Cannot get past the first boss, it has no hitbox and can't be damaged",very_high
+"The game crashes when it tries to autosave, so nothing is ever saved",very_high
+"Game freezes forever after the boat ride in chapter 2, story cannot continue",very_high
+Phone app crashes immediately on opening after the update,very_high
+My save from the other device replaced my newer save and I lost a week of progress,very_high
+Character falls through the world at spawn every time so I can't play,very_high
+Purchase restored the wrong account and my items are gone,very_high
+"Game crashes when I open the crafting menu, I can still play but can't craft",high
+Side quest 'The Lost Ring' can't be completed because the NPC never gives the option,high
+Game freezes for 10 seconds every time I open the inventory,high
+I get disconnected from almost every multiplayer match after 5 minutes,high
+"Frame rate drops to 10 fps in the city, almost unplayable there",high
+"Boss becomes invincible if you use the ice spell, have to reload an old save",high
+Character gets stuck in the terrain near the river and I have to reload,high
+Crash when alt-tabbing during loading,high
+Voice chat doesn't work at all in parties,high
+"Controller stops working after I unplug and replug it, have to restart the game",high
+Fast travel sometimes crashes the game,high
+Enemies in the castle spawn inside walls and can't be killed so I can't clear the area,high
+Achievements for the DLC never unlock,high
+The shop doesn't open after the latest patch so I can't buy upgrades,high
+The game freezes for a few seconds every time it autosaves,high
+Joining a friend's lobby fails with error 0x80045 every time,high
+"Can't change the controls, key rebinding doesn't save",high
+Audio disappears completely after an hour of playing until I restart,high
+The horse disappears and can't be called again until I reload,high
+"Inventory items duplicate when you double click, breaks the economy",high
+Matchmaking takes over 20 minutes and then fails,high
+Quest marker points to the wrong place so I couldn't find the objective for an hour,high
+Game crashes when changing resolution in settings,high
+The leaderboard resets my score to zero after every run,high
+My companion stops following me after the cave and never comes back,high
+Mouse cursor disappears in the menus so I have to use the keyboard,high
+Crafting takes the materials but gives no item,high
+"Online players teleport around constantly, unplayable lag in every match",high
+Settings reset to default every time I restart,high
+Push notifications never arrive so my crops die,high
+Game crashes when you open the photo mode,high
+The ladder in the lighthouse can't be climbed and that area is locked off,high
+Weapon upgrades disappear after loading a save,high
+The pause menu doesn't open during boss fights,high
+Subtitles are missing for the entire second chapter,high
+Game stutters every few seconds on the open world map,high
+"Can't join any festival event, the game kicks me back to the farm",high
+Healing potions don't heal in multiplayer,high
+The game uses 100% CPU and my laptop overheats after 10 minutes,high
+Daily challenges don't give XP,high
+Cutscene audio is missing in all of chapter 3,high
+Gamepad vibration never stops after dying,high
+The trading screen freezes when the other player cancels,high
+Sometimes the game crashes when two players revive each other,high
+Enemies stop attacking and the arena never ends so I have to quit the mission,high
+The gold counter shows the wrong amount until I reopen the shop,medium
+Enemies sometimes walk into walls and get stuck for a few seconds,medium
+Music keeps playing from the menu on top of the level music,medium
+The minimap shows the quest marker a bit off from the real place,medium
+NPC dialogue repeats the same line twice,medium
+Footstep sounds are missing on wooden floors,medium
+The day counter skipped a day after I slept,medium
+Crops sometimes don't show as watered even though I watered them,medium
+The kill cam shows the wrong player,medium
+"Damage numbers are wrong for fire arrows, they show double",medium
+Achievement progress counter shows 9 of 10 but I did all 10,medium
+Stamina bar doesn't refill while standing in water,medium
+Shop UI overlaps the minimap on 1440p so I can't read prices,medium
+Volume slider for voices doesn't change anything,medium
+The fishing minigame sometimes doesn't register the first button press,medium
+Friend list shows people as online when they are not,medium
+Weather changes instantly from rain to sun with no transition,medium
+The scoreboard shows the wrong team scores until the round ends,medium
+Mouse sensitivity changes after loading a save,medium
+Horse sometimes spawns on the roof of the stable,medium
+The tutorial prompt stays on screen after the first door,medium
+Item descriptions show the wrong stats for the steel sword,medium
+Allies sometimes block doorways and you have to push them,medium
+Lip sync is off by about a second in dialogue scenes,medium
+Villager schedules break and they stand still all day,medium
+The map zoom resets every time I open it,medium
+Grenade arcs are shown wrong on uneven ground,medium
+Recipe book doesn't mark recipes as learned,medium
+Ammo counter shows 30 but the gun is empty,medium
+The compass points north wrong after fast travel,medium
+Loading screens take much longer than before the update,medium
+Shield ability sometimes doesn't block projectiles from above,medium
+Friendship hearts don't increase when giving a loved gift,medium
+The settings menu doesn't remember the last tab,medium
+Enemy health bars are sometimes invisible,medium
+The timer in the speed run mode is a few seconds off,medium
+Party invites expire too fast,medium
+Battle pass page shows the wrong level until reopened,medium
+Chickens sometimes walk out of the fenced area,medium
+Subtitles appear a second late in the intro,medium
+Reload animation sometimes plays twice,medium
+Jetpack fuel gauge doesn't match the real fuel,medium
+The quest log sorts quests randomly,medium
+Bees don't produce honey on rainy days even though they should,medium
+Camera clips through walls in tight corridors so you can't see the enemy,medium
+Typo in the main menu: 'Contine' instead of 'Continue',low
+Grass texture flickers a little when the camera moves fast,low
+The cape clips through the horse saddle,low
+Small gap in the wall texture near the castle gate,low
+The loading tip text has a spelling mistake,low
+A tree is floating slightly above the ground near the farm,low
+Button icons show Xbox buttons when using a PS5 controller in one menu,low
+The credits list one name twice,low
+Shadow of the lamp post flickers at night,low
+Hair clips through the helmet on the female character,low
+The sign in the village says 'Wellcome',low
+Menu sound plays slightly louder than other sounds,low
+A rock in the desert has a missing texture on one side,low
+Subtitle font is slightly too small on the Switch,low
+The store icon is a bit blurry on 4K,low
+A barrel in the tavern is floating,low
+Character portrait is a few pixels off in the dialogue box,low
+The chicken animation looks a little stiff when it turns,low
+Water reflection doesn't show clouds,low
+Item tooltip text overflows by one letter in German,low
+Achievement icon is low resolution,low
+The weapon skin preview is rotated the wrong way,low
+Some leaves pop in late in the forest,low
+The clock in the HUD shows 24:00 instead of 00:00,low
+The farmhouse door makes no sound when closing,low
+A wall decoration in the inn is upside down,low
+Text in the settings menu is not aligned with the checkboxes,low
+Dog bark sound is a bit too loud,low
+The loading bar jumps from 90 to 100 percent,low
+The cursor is a bit offset from where it clicks in the map legend,low
+Snow doesn't show on the roof of one house,low
+The victory screen shows the old season logo,low
+A character's name is misspelled in one dialogue line,low
+The pause menu background blur is missing on low settings,low
+Fish icons in the collection look slightly stretched,low
+The ocean has a visible seam at the edge of the map,low
+Footprints in the sand disappear a bit too quickly,low
+Emote wheel icons are not centered,low
+The color of the rare items is slightly different in the shop,low
+One NPC's mouth doesn't move during a single greeting line,low
+Ambient bird sounds keep playing indoors,low
+A torch flame faces the wrong direction in the dungeon,low
+The minimap border has a one-pixel gap,low
+Wrong font used on one button in the options menu,low
+Bench in the park clips into the fountain a little,low
